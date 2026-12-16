@@ -1,0 +1,142 @@
+import { describe, expect, test } from 'vitest'
+import { validateJob } from './validateJob'
+
+// A small job that passes every check. Each test below breaks one thing.
+function validJob(): Record<string, any> {
+  return {
+    id: 'sample',
+    title: 'Sample job',
+    summary: 'Used only by tests',
+    sources: ['Manufacturer instructions'],
+    questions: [
+      {
+        id: 'wires',
+        kind: 'safety',
+        text: 'Could there be live wires here?',
+        why: 'Live wires can shock you.',
+        hazard: 'electrical',
+        stopGuidance: 'Find the breaker and test the wires first.',
+      },
+      {
+        id: 'pipes',
+        kind: 'safety',
+        text: 'Could there be pipes here?',
+        why: 'Cutting a pipe floods the wall.',
+        hazard: 'plumbing',
+        stopGuidance: 'Shut off the water first.',
+      },
+      { id: 'before', kind: 'readiness', text: 'Done this before?', why: 'Experience helps.' },
+    ],
+    notApplicable: [
+      { hazard: 'gas', reason: 'This job never touches gas lines.' },
+      { hazard: 'structural', reason: 'Nothing load-bearing is changed.' },
+      { hazard: 'asbestos-lead', reason: 'No old material is cut or sanded.' },
+      { hazard: 'moisture-mold', reason: 'The area is dry and new.' },
+    ],
+    rules: [{ questionId: 'before', answer: 'no', verdict: 'practice-first', reason: 'Practice first.' }],
+    defaultVerdict: 'try-it',
+    defaultReason: 'Looks straightforward.',
+    tools: [{ name: 'Knife', cost: '$10' }],
+    practiceStep: 'Practice on scrap.',
+    commonMistakes: ['Rushing'],
+    goodEnough: 'It fits.',
+  }
+}
+
+function problemsFor(change: (job: Record<string, any>) => void): string {
+  const job = validJob()
+  change(job)
+  return validateJob(job).join('\n')
+}
+
+describe('validateJob', () => {
+  test('a valid job has no problems', () => {
+    expect(validateJob(validJob())).toEqual([])
+  })
+
+  test('names a hazard that nothing covers', () => {
+    const text = problemsFor((job) => {
+      job.notApplicable = job.notApplicable.filter((n: any) => n.hazard !== 'gas')
+    })
+    expect(text).toMatch(/sample: the hazard 'gas' isn't covered/)
+  })
+
+  test('a notApplicable entry needs a written reason', () => {
+    const text = problemsFor((job) => {
+      job.notApplicable[0].reason = '  '
+    })
+    expect(text).toMatch(/needs a reason/)
+  })
+
+  test('rejects fewer than 3 questions and says how many there are', () => {
+    const text = problemsFor((job) => {
+      job.questions = job.questions.slice(0, 2)
+    })
+    expect(text).toMatch(/needs 3 to 5 questions, but this has 2/)
+  })
+
+  test('rejects more than 5 questions', () => {
+    const text = problemsFor((job) => {
+      job.questions.push(
+        { id: 'a', kind: 'readiness', text: 'a?', why: 'a' },
+        { id: 'b', kind: 'readiness', text: 'b?', why: 'b' },
+        { id: 'c', kind: 'readiness', text: 'c?', why: 'c' },
+      )
+    })
+    expect(text).toMatch(/needs 3 to 5 questions, but this has 6/)
+  })
+
+  test('catches two questions sharing an id', () => {
+    const text = problemsFor((job) => {
+      job.questions[1].id = 'wires'
+    })
+    expect(text).toMatch(/two questions share the id 'wires'/)
+  })
+
+  test('catches a rule that points at a question that does not exist', () => {
+    const text = problemsFor((job) => {
+      job.rules[0].questionId = 'befor'
+    })
+    expect(text).toMatch(/a rule points at 'befor', which isn't a question in this job/)
+  })
+
+  test('catches a rule that points at a safety question', () => {
+    const text = problemsFor((job) => {
+      job.rules[0].questionId = 'wires'
+    })
+    expect(text).toMatch(/'wires', which is a safety question/)
+  })
+
+  test('a safety question needs stop guidance', () => {
+    const text = problemsFor((job) => {
+      job.questions[0].stopGuidance = ''
+    })
+    expect(text).toMatch(/safety question 'wires' needs stop guidance/)
+  })
+
+  test('catches an unknown hazard name', () => {
+    const text = problemsFor((job) => {
+      job.questions[0].hazard = 'electric'
+    })
+    expect(text).toMatch(/question 'wires' has an unknown hazard 'electric'/)
+  })
+
+  test('needs at least one source', () => {
+    const text = problemsFor((job) => {
+      job.sources = []
+    })
+    expect(text).toMatch(/needs at least one source/)
+  })
+
+  test('catches a missing required field', () => {
+    const text = problemsFor((job) => {
+      delete job.defaultReason
+    })
+    expect(text).toMatch(/the field 'defaultReason' is missing or empty/)
+  })
+
+  test('input that is not an object gives one message and does not crash', () => {
+    expect(validateJob('nonsense')).toHaveLength(1)
+    expect(validateJob(null)).toHaveLength(1)
+  })
+})

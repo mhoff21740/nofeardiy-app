@@ -1,0 +1,61 @@
+import type { Decision, Job } from '../types'
+import { verdictLabel } from '../verdict'
+import { element } from './dom'
+
+const DISCLAIMER =
+  'This is general guidance, not professional advice. Rules and conditions vary, so follow local codes and the maker’s instructions.'
+
+function section(title: string, ...content: HTMLElement[]): HTMLElement {
+  const box = element('section')
+  box.append(element('h2', title), ...content)
+  return box
+}
+
+function bulletList(items: string[]): HTMLElement {
+  const list = element('ul')
+  for (const item of items) list.append(element('li', item))
+  return list
+}
+
+function stopSections(decision: Decision): HTMLElement[] {
+  return decision.stopNotes.map((note) => {
+    const box = element('section', undefined, 'stop-note')
+    box.append(element('h2', note.question), element('p', note.guidance))
+    return box
+  })
+}
+
+function consideredSection(job: Job): HTMLElement {
+  return section('What we considered', bulletList(job.notApplicable.map((entry) => `${entry.hazard}: ${entry.reason}`)))
+}
+
+// How-to sections are for jobs you can try or practice. Not for Stop or Call a pro.
+function howToSections(job: Job): HTMLElement[] {
+  const tools = job.tools.map((tool) => `${tool.name}: ${tool.cost}${tool.note ? `. ${tool.note}` : ''}`)
+  return [
+    section('Tools you’ll need (rough cost)', bulletList(tools)),
+    section('A practice step', element('p', job.practiceStep)),
+    section('Common mistakes', bulletList(job.commonMistakes)),
+    section('How to tell it’s good enough', element('p', job.goodEnough)),
+  ]
+}
+
+function bodySections(job: Job, decision: Decision): HTMLElement[] {
+  if (decision.verdict === 'stop') return stopSections(decision)
+  const canDoIt = decision.verdict === 'try-it' || decision.verdict === 'practice-first'
+  return [bulletList(decision.reasons), ...(canDoIt ? howToSections(job) : []), consideredSection(job)]
+}
+
+// Draws the final screen. Stop shows why it's unsafe; Call a pro shows why a pro;
+// Try it and Practice first also show the how-to.
+export function renderVerdict(root: HTMLElement, job: Job, decision: Decision): void {
+  const start = element('a', 'Start over', 'back')
+  start.href = '#/'
+  root.replaceChildren(
+    element('p', job.title, 'progress'),
+    element('h1', verdictLabel(decision.verdict), `verdict verdict-${decision.verdict}`),
+    ...bodySections(job, decision),
+    element('p', DISCLAIMER, 'disclaimer'),
+    start,
+  )
+}

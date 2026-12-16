@@ -1,0 +1,189 @@
+/* Phone first: these styles are written for a narrow screen, then allowed to grow. */
+:root {
+  --text: #1c2430;
+  --muted: #4a5666;
+  --page: #f6f4ef;
+  --card: #ffffff;
+  --line: #c9d0d9;
+  --focus: #0b5cd5;
+  --tap: 3.25rem; /* at least 52px: easy to hit with a thumb */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 1.125rem/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  overflow-wrap: anywhere; /* long words and links never push the page sideways */
+}
+
+#app {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+h1 {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Job list */
+.job-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.job-list li {
+  margin-bottom: 0.75rem;
+}
+
+.job-list a {
+  display: block;
+  padding: 1rem;
+  min-height: var(--tap);
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.job-list strong {
+  display: block;
+  font-size: 1.2rem;
+}
+
+.job-list span {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Check-in */
+.progress {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.why {
+  color: var(--muted);
+}
+
+.choices {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.choice {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0.75rem 1rem;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 0.75rem;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choice[aria-pressed='true'] {
+  border-color: var(--focus);
+  background: #e8f0fd;
+}
+
+.choice[aria-pressed='true']::before {
+  content: '\2713  '; /* a check mark, so the choice isn't shown by color alone */
+}
+
+.back {
+  display: inline-block;
+  min-height: var(--tap);
+  padding: 0.75rem 0;
+  background: none;
+  border: 0;
+  color: var(--focus);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Verdict: the label is always text, and the color is only extra help */
+.verdict {
+  padding: 1rem;
+  border-left: 0.6rem solid;
+  border-radius: 0.5rem;
+  font-size: 1.9rem;
+}
+
+.verdict-try-it {
+  background: #e3f4e6;
+  border-color: #1d7a34;
+}
+
+.verdict-practice-first {
+  background: #e4eefb;
+  border-color: #1f5fbf;
+}
+
+.verdict-call-a-pro {
+  background: #fdf0d8;
+  border-color: #a65b00;
+}
+
+.verdict-stop {
+  background: #fbe3e1;
+  border-color: #b3261e;
+}
+
+.stop-note {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 2px solid #b3261e;
+  border-radius: 0.75rem;
+}
+
+.stop-note h2 {
+  margin-top: 0;
+}
+
+.disclaimer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 40rem) {
+  #app {
+    padding-top: 2.5rem;
+  }
+}

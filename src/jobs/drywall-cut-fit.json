@@ -1,0 +1,92 @@
+{
+  "id": "drywall-cut-fit",
+  "title": "Cut and fit drywall",
+  "summary": "Measure, mark, cut and fit a piece of new drywall (wallboard) to cover a wall or fill an opening, without wasting a sheet.",
+  "sources": [
+    "USG, Drywall Finishing guide (score the face paper, snap, then cut the back paper): https://images.finehomebuilding.com/app/uploads/2006/12/27185634/USG_Drywall_Finishing.pdf",
+    "Journal of Light Construction, Drywall Hanging 101 (small gaps get covered when taping): https://www.jlconline.com/training-the-trades/drywall-hanging-101_o",
+    "Lowe's, How to Hang Drywall (about 1/8 inch of room at edges; screw heads just below the paper): https://www.lowes.com/projects/build-and-remodel/how-to-hang-drywall/project",
+    "U.S. Consumer Product Safety Commission, Asbestos in the Home: https://www.cpsc.gov/safety-education/safety-guides/home/asbestos-home",
+    "U.S. EPA, Lead-Safe Renovations for DIYers: https://www.epa.gov/lead/lead-safe-renovations-diyers",
+    "U.S. EPA, A Brief Guide to Mold, Moisture and Your Home: https://www.epa.gov/sites/default/files/2016-10/documents/moldguide12.pdf"
+  ],
+  "questions": [
+    {
+      "id": "wires",
+      "kind": "safety",
+      "hazard": "electrical",
+      "text": "Is there any spot where you'd cut or screw that you can't confirm is clear of wires, outlet boxes or switch boxes?",
+      "why": "A knife, saw or screw that hits a wire can shock you or start a hidden fire risk inside the wall.",
+      "stopGuidance": "Don't cut or screw yet. Shine a flashlight into every stud bay (the gap between two studs) and follow where each wire runs. Mark those runs so you can keep screws and cuts away from them. If you still can't tell, turn off the circuits at the breaker, or ask an electrician to look."
+    },
+    {
+      "id": "pipes",
+      "kind": "safety",
+      "hazard": "plumbing",
+      "text": "Is there any spot where you'd cut or screw that you can't confirm is clear of water or gas pipes?",
+      "why": "Puncturing a water pipe floods the wall, and a damaged gas pipe is a leak and fire danger.",
+      "stopGuidance": "Don't cut or screw yet. Look behind the area with a flashlight and trace every pipe. If you smell gas at any point, leave the house and call your gas company from outside. If you can't tell where the pipes run, a plumber can check before you cover them."
+    },
+    {
+      "id": "old-material",
+      "kind": "safety",
+      "hazard": "asbestos-lead",
+      "text": "Will you be cutting, sanding or scraping existing board, joint compound, texture or paint in a home built before 1980?",
+      "why": "Older joint compound and texture can contain asbestos (consumer patching compounds with asbestos were banned in 1977), and paint from before 1978 can contain lead. Cutting or sanding them makes dust you can breathe in.",
+      "stopGuidance": "Don't cut, sand or scrape it. Have a sample tested by an accredited lab, or hire a certified professional. The EPA advises homeowners not to remove lead-based paint themselves. Working only with new board on bare studs, with nothing old to disturb, is a different situation."
+    },
+    {
+      "id": "moisture",
+      "kind": "safety",
+      "hazard": "moisture-mold",
+      "text": "Do you see water stains, soft or crumbly spots, or mold on the wall, the board or the framing?",
+      "why": "New board over a damp or moldy wall traps the problem, and the mold keeps growing behind it.",
+      "stopGuidance": "Find and fix where the water is coming from first. The EPA advises drying wet material within 24 to 48 hours to prevent mold. If mold covers more than about a 3 by 3 foot patch, or the water was sewage or otherwise contaminated, call a professional."
+    },
+    {
+      "id": "cut-before",
+      "kind": "readiness",
+      "text": "Have you cut and fit drywall before?",
+      "why": "A first cut is the one most likely to be wasted, so this tells us whether to suggest rehearsing."
+    }
+  ],
+  "notApplicable": [
+    {
+      "hazard": "gas",
+      "reason": "Cutting new board doesn't touch gas lines. The pipes question above also stops you if you can't confirm any pipe is out of the way."
+    },
+    {
+      "hazard": "structural",
+      "reason": "New board covers framing you aren't changing. Removing studs or taking out part of a wall is a different job and isn't covered here."
+    }
+  ],
+  "rules": [
+    {
+      "questionId": "cut-before",
+      "answer": "yes",
+      "verdict": "try-it",
+      "reason": "You've done this cut before and the spots are clear, so you can go ahead and check the fit before you fasten anything."
+    }
+  ],
+  "defaultVerdict": "practice-first",
+  "defaultReason": "Nothing dangerous came up, but a first cut is easy to get wrong and a sheet of board costs real money. Practice on scrap first. You can check the fit before you screw anything in, so mistakes are cheap if you rehearse.",
+  "tools": [
+    { "name": "Tape measure", "cost": "$5-$10", "note": "You already know how to use this." },
+    { "name": "Utility knife with spare blades", "cost": "$8-$15", "note": "Use a sharp blade; dull ones tear the paper." },
+    { "name": "4-foot drywall T-square or straightedge", "cost": "$15-$30", "note": "Guides the knife in a straight line." },
+    { "name": "Drywall saw (jab saw)", "cost": "$8-$15", "note": "For notches and cut-outs." },
+    { "name": "Drywall rasp or sanding block", "cost": "$5-$12", "note": "Smooths the cut edge." },
+    { "name": "Drywall screws and a drill", "cost": "$8-$12 for screws; borrow the drill", "note": "Screw heads should sit just below the paper." },
+    { "name": "Dust mask", "cost": "$5-$15" },
+    { "name": "Sheet of 1/2-inch drywall (4 by 8 ft)", "cost": "$15-$25", "note": "Buy one extra to practice on if the budget allows." }
+  ],
+  "practiceStep": "Make a cardboard template of the opening first and test that it fits. Then practice the full cut on a scrap piece: line up the straightedge, score through the face paper and slightly into the core, snap the board back, then cut the back paper to finish.",
+  "commonMistakes": [
+    "Cutting too tight. Leave about 1/8 inch of room at the edges; small gaps get covered by joint compound later, and forcing a tight piece in can crumble the edge.",
+    "Measuring once. Measure the opening in more than one place, because openings are rarely perfectly square.",
+    "Scoring with a dull blade, which tears the paper instead of cutting it cleanly.",
+    "Pushing screws too deep and breaking the paper, or leaving the heads sticking out.",
+    "Forgetting where wires and pipes run and putting a screw through one."
+  ],
+  "goodEnough": "The piece sits flat against the framing with gaps small enough that joint compound will cover them (about 1/8 inch), and the screw heads are just below the paper surface without tearing it."
+}

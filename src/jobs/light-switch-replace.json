@@ -1,0 +1,96 @@
+{
+  "id": "light-switch-replace",
+  "title": "Replace a light switch",
+  "summary": "Swap an ordinary wall light switch for a new one. This is electrical work, so it has the strictest stops of the three jobs. Rules about who may do electrical work vary by city and state, so check yours before you start.",
+  "sources": [
+    "Bob Vila, How to Replace a Light Switch: https://www.bobvila.com/articles/how-to-replace-a-light-switch/",
+    "This Old House, Replace a Light Switch: https://www.thisoldhouse.com/electrical/replace-light-switch",
+    "Lowe's, How to Change a Light Switch: https://www.lowes.com/n/how-to/how-to-change-a-light-switch",
+    "U.S. Consumer Product Safety Commission, Repairing Aluminum Wiring (warning signs, CO/ALR devices): https://www.cpsc.gov/s3fs-public/516.pdf",
+    "U.S. Consumer Product Safety Commission, Guide to Home Wiring Hazards: https://www.cpsc.gov/s3fs-public/518.pdf",
+    "U.S. EPA, A Brief Guide to Mold, Moisture and Your Home: https://www.epa.gov/sites/default/files/2016-10/documents/moldguide12.pdf"
+  ],
+  "questions": [
+    {
+      "id": "power-not-confirmed",
+      "kind": "safety",
+      "hazard": "electrical",
+      "text": "Is there any doubt the power is off? That is, can you not confirm it's off using a non-contact voltage tester held at the switch (after first checking the tester works on something you know is live)?",
+      "why": "A switch that looks dead can still be live, and a shock can seriously hurt you. The tester, not the label on the breaker, is how you know.",
+      "stopGuidance": "Don't touch the wires. Go back to the breaker panel and switch off more breakers until the tester stays silent at the switch, and tape the breaker off so no one turns it back on. If you can't find the right breaker or the tester still signals power, call an electrician."
+    },
+    {
+      "id": "damaged-wiring",
+      "kind": "safety",
+      "hazard": "electrical",
+      "text": "Do you see scorched, melted or crumbling wires or switch, a cover plate that's warm or hot, sparks, a burning smell, or wire marked \"Al\" or \"Aluminum\"?",
+      "why": "These are signs of a loose, overheating or older-type connection, and a fire can start inside the wall without any warning.",
+      "stopGuidance": "Leave the switch alone and call an electrician. If the wiring is aluminum, the CPSC advises using only switches and outlets labeled CO/ALR, and having a qualified electrician do the repair."
+    },
+    {
+      "id": "wet-box",
+      "kind": "safety",
+      "hazard": "moisture-mold",
+      "text": "Is the switch box or the wall around it wet, rusty or moldy?",
+      "why": "Water and electricity together are dangerous, and moisture usually means a leak you haven't found yet.",
+      "stopGuidance": "Turn off the circuit at the breaker and don't touch the switch. Find and fix where the water is coming from, let the area dry, and have an electrician check the box. If mold covers more than about a 3 by 3 foot patch, call a professional too."
+    },
+    {
+      "id": "switched-before",
+      "kind": "readiness",
+      "text": "Have you replaced a switch or an outlet before?",
+      "why": "A first-timer's mistake here is a shock or a hidden fire risk, not just a wasted board, so experience matters more than usual."
+    }
+  ],
+  "notApplicable": [
+    {
+      "hazard": "plumbing",
+      "reason": "Replacing a switch doesn't go near pipes. A leak would show up in the wet box question above."
+    },
+    {
+      "hazard": "gas",
+      "reason": "Replacing a switch doesn't touch gas lines."
+    },
+    {
+      "hazard": "structural",
+      "reason": "Replacing a switch doesn't change anything that holds the wall up."
+    },
+    {
+      "hazard": "asbestos-lead",
+      "reason": "Replacing a switch doesn't cut or sand wall material. Opening up plaster or old board around it would be a different job."
+    }
+  ],
+  "rules": [
+    {
+      "questionId": "switched-before",
+      "answer": "no",
+      "verdict": "call-a-pro",
+      "reason": "Everything looks safe, but this is your first time doing electrical work, and a mistake here can cause a shock or fire. An electrician can do this in a short visit, and you can watch and learn."
+    },
+    {
+      "questionId": "switched-before",
+      "answer": "yes",
+      "verdict": "try-it",
+      "reason": "You've done this kind of swap before and the safety checks are clear, so you can go ahead. Test that the power is off, work slowly, and photograph the wires before you disconnect them."
+    }
+  ],
+  "defaultVerdict": "practice-first",
+  "defaultReason": "Practice with an unwired switch first so you know how the terminals work.",
+  "tools": [
+    { "name": "Non-contact voltage tester", "cost": "$15-$30", "note": "Check it on something you know is live before you trust it." },
+    { "name": "Screwdrivers (flathead and Phillips)", "cost": "$10-$20" },
+    { "name": "Replacement switch (same type as the old one)", "cost": "$2-$10", "note": "Single-pole and 3-way switches aren't interchangeable. Take a photo of the old switch to match it." },
+    { "name": "Wire strippers", "cost": "$10-$20" },
+    { "name": "Electrical tape and painter's tape", "cost": "$4-$8", "note": "Tape the breaker off and label the wires." },
+    { "name": "Phone for photos", "cost": "$0" }
+  ],
+  "practiceStep": "Before you disconnect anything, photograph the wires, and mark each one with tape so you can match them to the new switch. If you can, handle a spare, unwired switch first to see where the terminals are and how the screws grip a wire.",
+  "commonMistakes": [
+    "Trusting the breaker label and not testing at the switch with a voltage tester.",
+    "Working with the power on \"just for a second.\"",
+    "Mixing up which wire goes where, especially on a 3-way switch. This is why you photograph before disconnecting.",
+    "Leaving a terminal screw loose. A loose connection can overheat.",
+    "Forcing the switch into a crowded box and pinching a wire."
+  ],
+  "goodEnough": "The switch sits snug and flush in the box with no bare wire showing, it turns the light on and off smoothly, and after a few minutes of use the cover plate isn't warm and you hear no buzzing."
+}

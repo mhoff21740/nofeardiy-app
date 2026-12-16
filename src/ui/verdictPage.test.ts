@@ -1,0 +1,80 @@
+// @vitest-environment jsdom
+import { describe, expect, test } from 'vitest'
+import { jobs } from '../jobs'
+import type { Decision, Verdict } from '../types'
+import { renderVerdict } from './verdictPage'
+
+const job = jobs.find((j) => j.id === 'drywall-cut-fit')!
+const DISCLAIMER = 'general guidance, not professional advice'
+
+function draw(decision: Decision): HTMLElement {
+  const root = document.createElement('div')
+  renderVerdict(root, job, decision)
+  return root
+}
+
+const stopDecision: Decision = {
+  verdict: 'stop',
+  reasons: [],
+  stopNotes: [{ question: 'Could there be live wires here?', guidance: 'Find the breaker and test first.' }],
+}
+const practiceDecision: Decision = {
+  verdict: 'practice-first',
+  reasons: ['A first cut is easy to get wrong.'],
+  stopNotes: [],
+}
+
+describe('Stop page', () => {
+  test('shows every stop note and the label, and no tools or practice steps', () => {
+    const root = draw(stopDecision)
+    expect(root.querySelector('h1')?.textContent).toBe('Stop')
+    expect(root.textContent).toContain('Could there be live wires here?')
+    expect(root.textContent).toContain('Find the breaker and test first.')
+    expect(root.textContent).not.toContain(job.tools[0].name)
+    expect(root.textContent).not.toContain(job.practiceStep)
+  })
+})
+
+describe('Practice-first page', () => {
+  test('shows reasons, tools with cost, practice step, mistakes and the good-enough check', () => {
+    const text = draw(practiceDecision).textContent ?? ''
+    expect(text).toContain('A first cut is easy to get wrong.')
+    for (const tool of job.tools) {
+      expect(text).toContain(tool.name)
+      expect(text).toContain(tool.cost)
+    }
+    expect(text).toContain(job.practiceStep)
+    for (const mistake of job.commonMistakes) expect(text).toContain(mistake)
+    expect(text).toContain(job.goodEnough)
+  })
+
+  test('lists what we considered, with the reason for each hazard that does not apply', () => {
+    const text = draw(practiceDecision).textContent ?? ''
+    expect(job.notApplicable.length).toBeGreaterThan(0)
+    for (const entry of job.notApplicable) expect(text).toContain(entry.reason)
+  })
+})
+
+describe('Call a pro page', () => {
+  test('gives the reasons and what we considered, but no tools or practice steps', () => {
+    const root = draw({ verdict: 'call-a-pro', reasons: ['A mistake here can cause a fire.'], stopNotes: [] })
+    const text = root.textContent ?? ''
+    expect(root.querySelector('h1')?.textContent).toBe('Call a pro')
+    expect(text).toContain('A mistake here can cause a fire.')
+    expect(text).toContain(job.notApplicable[0].reason)
+    expect(text).not.toContain(job.tools[0].name)
+    expect(text).not.toContain(job.practiceStep)
+    expect(text).not.toContain(job.goodEnough)
+  })
+})
+
+describe('every verdict', () => {
+  const verdicts: Verdict[] = ['try-it', 'practice-first', 'call-a-pro', 'stop']
+
+  test.each(verdicts)('%s shows the disclaimer and a Start over link', (verdict) => {
+    const decision: Decision = verdict === 'stop' ? stopDecision : { verdict, reasons: ['Because.'], stopNotes: [] }
+    const root = draw(decision)
+    expect(root.textContent).toContain(DISCLAIMER)
+    expect(root.querySelector('a[href="#/"]')).not.toBeNull()
+  })
+})

@@ -1,0 +1,78 @@
+// The six kinds of danger every job must account for.
+export const HAZARDS = [
+  'electrical',
+  'plumbing',
+  'gas',
+  'structural',
+  'asbestos-lead',
+  'moisture-mold',
+] as const
+export type Hazard = (typeof HAZARDS)[number]
+
+export type Verdict = 'try-it' | 'practice-first' | 'call-a-pro' | 'stop'
+export type Answer = 'yes' | 'no' | 'not-sure'
+
+// "Yes" (or "not sure") to a safety question always means Stop.
+export interface SafetyQuestion {
+  id: string
+  kind: 'safety'
+  text: string
+  why: string
+  hazard: Hazard
+  stopGuidance: string
+}
+
+// Readiness questions are yes/no and nudge the verdict, but never stop it.
+export interface ReadinessQuestion {
+  id: string
+  kind: 'readiness'
+  text: string
+  why: string
+}
+
+export type Question = SafetyQuestion | ReadinessQuestion
+
+export interface Rule {
+  questionId: string
+  answer: 'yes' | 'no'
+  verdict: Exclude<Verdict, 'stop'>
+  reason: string
+}
+
+export interface NotApplicable {
+  hazard: Hazard
+  reason: string
+}
+
+export interface Tool {
+  name: string
+  cost: string // rough US dollars, like "$12–$20"
+  note?: string
+}
+
+export interface Job {
+  id: string
+  title: string
+  summary: string
+  sources: string[]
+  questions: Question[]
+  notApplicable: NotApplicable[]
+  rules: Rule[]
+  defaultVerdict: Exclude<Verdict, 'stop'>
+  defaultReason: string
+  tools: Tool[]
+  practiceStep: string
+  commonMistakes: string[]
+  goodEnough: string
+}
+
+export interface StopNote {
+  question: string
+  guidance: string
+}
+
+export interface Decision {
+  verdict: Verdict
+  reasons: string[]
+  stopNotes: StopNote[]
+}
