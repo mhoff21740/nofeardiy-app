@@ -1,11 +1,14 @@
 /* Phone first: these styles are written for a narrow screen, then allowed to grow. */
 :root {
-  --text: #1c2430;
-  --muted: #4a5666;
-  --page: #f6f4ef;
-  --card: #ffffff;
-  --line: #c9d0d9;
+  --text: #2a2622;
+  --muted: #5e5549; /* 4.5:1 on the page color */
+  --page: #f3ece0; /* kraft paper */
+  --card: #fffaf2;
+  --line: rgb(42 38 34 / 0.16);
   --focus: #0b5cd5;
+  --tape: #f2b705; /* tape-measure yellow: fills only, always with ink text on it */
+  --radius: 1rem;
+  --display: 'Nunito', ui-rounded, system-ui, sans-serif;
   --tap: 3.25rem; /* at least 52px: easy to hit with a thumb */
 }
 
@@ -25,6 +28,12 @@ body {
   max-width: 38rem;
   margin: 0 auto;
   padding: 1.25rem 1rem 3rem;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 700;
 }
 
 h1 {
@@ -67,10 +76,21 @@ li {
   padding: 1rem;
   min-height: var(--tap);
   background: var(--card);
-  border: 2px solid var(--line);
-  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   color: inherit;
   text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.job-list a:hover,
+.choice:hover {
+  border-color: var(--text);
+}
+
+.job-list a:active,
+.choice:active {
+  transform: scale(0.98);
 }
 
 .job-list strong {
@@ -105,17 +125,18 @@ li {
   min-height: var(--tap);
   padding: 0.75rem 1rem;
   background: var(--card);
-  border: 2px solid var(--line);
-  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   color: var(--text);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
 }
 
 .choice[aria-pressed='true'] {
-  border-color: var(--focus);
-  background: #e8f0fd;
+  border-color: var(--text);
+  background: var(--tape);
 }
 
 .choice[aria-pressed='true']::before {
@@ -180,6 +201,12 @@ li {
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
 
 @media (min-width: 40rem) {
