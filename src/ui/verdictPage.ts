@@ -1,6 +1,7 @@
 import type { Decision, Job } from '../types'
 import { verdictLabel } from '../verdict'
 import { element } from './dom'
+import { icon } from './icons'
 
 const DISCLAIMER =
   'This is general guidance, not professional advice. Rules and conditions vary, so follow local codes and the maker’s instructions.'
@@ -23,6 +24,20 @@ function stopSections(decision: Decision): HTMLElement[] {
     box.append(element('h2', note.question), element('p', note.guidance))
     return box
   })
+}
+
+// Encouragement only where the job is doable. Stop and Call a pro stay serious.
+const ENCOURAGEMENT: Partial<Record<Decision['verdict'], string>> = {
+  'try-it': 'You’ve got this. Take your time.',
+  'practice-first': 'Good news: a little practice makes this doable.',
+}
+
+function verdictHeading(decision: Decision): HTMLElement[] {
+  const heading = element('h1', verdictLabel(decision.verdict), `verdict verdict-${decision.verdict}`)
+  const line = ENCOURAGEMENT[decision.verdict]
+  if (!line) return [heading]
+  heading.prepend(icon('check'))
+  return [heading, element('p', line, 'verdict-line')]
 }
 
 function consideredSection(job: Job): HTMLElement {
@@ -53,7 +68,7 @@ export function renderVerdict(root: HTMLElement, job: Job, decision: Decision): 
   start.href = '#/'
   root.replaceChildren(
     element('p', job.title, 'progress'),
-    element('h1', verdictLabel(decision.verdict), `verdict verdict-${decision.verdict}`),
+    ...verdictHeading(decision),
     ...bodySections(job, decision),
     element('p', DISCLAIMER, 'disclaimer'),
     start,

@@ -78,3 +78,25 @@ describe('every verdict', () => {
     expect(root.querySelector('a[href="#/"]')).not.toBeNull()
   })
 })
+
+describe('encouragement', () => {
+  const lines: Record<string, string> = {
+    'try-it': 'You’ve got this. Take your time.',
+    'practice-first': 'Good news: a little practice makes this doable.',
+  }
+
+  test.each(Object.keys(lines))('%s gets one encouraging line and a check icon', (verdict) => {
+    const root = draw({ verdict: verdict as Verdict, reasons: ['Because.'], stopNotes: [] })
+    expect(root.querySelectorAll('.verdict-line')).toHaveLength(1)
+    expect(root.querySelector('.verdict-line')?.textContent).toBe(lines[verdict])
+    expect(root.querySelector('h1 svg')).not.toBeNull()
+    expect(root.querySelector('h1')?.textContent).not.toContain('You’ve')
+  })
+
+  test.each(['call-a-pro', 'stop'] as const)('%s stays serious: no line and no icon', (verdict) => {
+    const decision: Decision = verdict === 'stop' ? stopDecision : { verdict, reasons: ['Because.'], stopNotes: [] }
+    const root = draw(decision)
+    expect(root.querySelector('.verdict-line')).toBeNull()
+    expect(root.querySelector('svg')).toBeNull()
+  })
+})

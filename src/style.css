@@ -208,38 +208,54 @@ li {
 
 /* Verdict: the label is always text, and the color is only extra help */
 .verdict {
-  padding: 1rem;
-  border-left: 0.6rem solid;
-  border-radius: 0.5rem;
-  font-size: 1.9rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding: 1.25rem 1rem;
+  border: 3px solid var(--text);
+  border-radius: var(--radius);
+  box-shadow: 0.25rem 0.25rem 0 var(--text); /* a stamped-card look, no blur */
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+.verdict svg {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  stroke-width: 2.5;
+}
+
+.verdict-line {
+  margin: 0.75rem 0 0;
+  font-weight: 700;
 }
 
 .verdict-try-it {
-  background: #e3f4e6;
-  border-color: #1d7a34;
+  background: #d9f0d4;
 }
 
 .verdict-practice-first {
-  background: #e4eefb;
-  border-color: #1f5fbf;
+  background: var(--tape);
 }
 
 .verdict-call-a-pro {
-  background: #fdf0d8;
-  border-color: #a65b00;
+  background: #fde0c2;
 }
 
 .verdict-stop {
-  background: #fbe3e1;
-  border-color: #b3261e;
+  background: #f9d3cf;
+  border-color: #8f1d17;
+  box-shadow: none;
 }
 
 .stop-note {
   margin-top: 1rem;
   padding: 1rem;
   background: var(--card);
-  border: 2px solid #b3261e;
-  border-radius: 0.75rem;
+  border: 2px solid #8f1d17;
+  border-radius: var(--radius);
 }
 
 .stop-note h2 {
