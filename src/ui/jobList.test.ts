@@ -21,3 +21,12 @@ test('lists the jobs in alphabetical order by title', () => {
   const titles = jobs.map((j) => j.title)
   expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b)))
 })
+
+test('each job card has one decorative icon that adds no text', () => {
+  const root = document.createElement('div')
+  renderJobList(root, jobs)
+  for (const link of Array.from(root.querySelectorAll('a'))) {
+    expect(link.querySelectorAll('svg')).toHaveLength(1)
+    expect(link.querySelector('svg')?.textContent).toBe('')
+  }
+})

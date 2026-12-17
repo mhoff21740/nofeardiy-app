@@ -93,12 +93,37 @@ li {
   transform: scale(0.98);
 }
 
+.job-list a {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.job-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--tape);
+  border-radius: 0.75rem;
+}
+
+.job-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.job-text {
+  min-width: 0;
+}
+
 .job-list strong {
   display: block;
   font-size: 1.2rem;
 }
 
-.job-list span {
+.job-text span {
   color: var(--muted);
   font-size: 1rem;
 }
