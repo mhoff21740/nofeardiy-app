@@ -147,7 +147,7 @@ li {
 .tick {
   flex: 1;
   height: 0.75rem;
-  max-width: 1.5rem;
+  max-width: 3rem;
   background: var(--line);
   border-radius: 2px 2px 0 0;
 }
