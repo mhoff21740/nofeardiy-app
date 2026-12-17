@@ -5,6 +5,14 @@ const LABELS: Record<Answer, string> = { yes: 'Yes', no: 'No', 'not-sure': 'Not 
 const SAFETY_CHOICES: Answer[] = ['yes', 'no', 'not-sure']
 const READINESS_CHOICES: Answer[] = ['yes', 'no']
 
+// A tape-measure strip: one tick per question, filled up to the current one.
+function ruler(current: number, total: number): HTMLElement {
+  const strip = element('div', undefined, 'ruler')
+  strip.setAttribute('role', 'presentation')
+  for (let i = 0; i < total; i++) strip.append(element('span', undefined, i <= current ? 'tick done' : 'tick'))
+  return strip
+}
+
 // Asks the job's questions one at a time. Calls onDone once, after the last answer.
 export function renderCheckIn(
   root: HTMLElement,
@@ -51,6 +59,7 @@ export function renderCheckIn(
       buttons.append(button)
     }
     root.replaceChildren(
+      ruler(index, job.questions.length),
       element('p', `Question ${index + 1} of ${job.questions.length}`, 'progress'),
       element('h1', question.text),
       element('p', question.why, 'why'),

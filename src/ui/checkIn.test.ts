@@ -74,3 +74,15 @@ test('Back on the first question links to the job list', () => {
   const back = root.querySelector('a[href="#/"]')
   expect(back).not.toBeNull()
 })
+
+test('a tape-measure ruler shows one tick per question and fills up to the current one', () => {
+  const root = document.createElement('div')
+  renderCheckIn(root, job, vi.fn())
+  press(root, 'No')
+
+  const ruler = root.querySelector('.ruler')
+  expect(ruler?.getAttribute('role')).toBe('presentation')
+  expect(ruler?.querySelectorAll('.tick')).toHaveLength(job.questions.length)
+  expect(ruler?.querySelectorAll('.tick.done')).toHaveLength(2)
+  expect(root.textContent).toContain(`Question 2 of ${job.questions.length}`)
+})
