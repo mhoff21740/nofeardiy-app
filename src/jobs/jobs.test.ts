@@ -7,6 +7,11 @@ import type { Answer, Job } from '../types'
 const modules = import.meta.glob('./*.json', { eager: true, import: 'default' })
 const jobFiles = Object.entries(modules) as [string, Job][]
 
+// Lists the picture files without loading them.
+const pictures = Object.keys(import.meta.glob('../../public/steps/**/*.webp')).map((path) =>
+  path.replace('../../public/', ''),
+)
+
 // Answers where every safety question is "no" and every readiness question is "no".
 function calmAnswers(job: Job): Record<string, Answer> {
   return Object.fromEntries(job.questions.map((q) => [q.id, 'no' as Answer]))
@@ -15,6 +20,11 @@ function calmAnswers(job: Job): Record<string, Answer> {
 describe('job files', () => {
   test('there is at least one job file', () => {
     expect(jobFiles.length).toBeGreaterThan(0)
+  })
+
+  test('the patch job has pictures on its steps', () => {
+    const patch = jobFiles.map(([, j]) => j).find((j) => j.id === 'drywall-patch-hole')
+    expect(patch?.steps?.filter((s) => s.image).length).toBeGreaterThanOrEqual(5)
   })
 
   test('includes the patch-a-small-hole job', () => {
@@ -45,6 +55,12 @@ describe('job files', () => {
   })
 
   describe.each(jobFiles)('%s', (_file, job) => {
+    test('every step picture it names exists under public/', () => {
+      for (const step of job.steps ?? []) {
+        if (step.image) expect(pictures).toContain(step.image)
+      }
+    })
+
     test('passes validation with no problems', () => {
       expect(validateJob(job)).toEqual([])
     })

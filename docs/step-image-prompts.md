@@ -38,3 +38,15 @@ A hand holds a flashlight close to the wall so its beam skims almost flat across
 A hand holding a small paint roller with a tape-yellow handle rolls soft off-white paint over the repaired area. The patch has disappeared under the paint.
 
 When done, list the files you saved and their sizes.
+
+---
+
+## Redo pictures 5 and 6
+
+The first versions were too faint to read on a phone. Paste into Codex:
+
+> Regenerate two pictures and overwrite the files. Keep the same style as `public/steps/drywall-patch-hole/3.webp` (dark ink outlines, flat fills, wall `#f3ece0`, yellow `#f2b705` handles, no words). Make everything on the wall clearly outlined so it reads on a small phone screen. 1200x900 WebP under 150 KB.
+>
+> **`public/steps/drywall-patch-hole/5.webp`** A hand spreads a second coat of compound with a wide taping knife whose blade edge touches the wall at a low angle. The compound is white, clearly lighter than the wall and outlined in ink. The first coat is a smaller square with its own outline, visible inside. The new coat already covers half of it and reaches well past its edge.
+>
+> **`public/steps/drywall-patch-hole/6.webp`** View the wall at an angle. A large, smooth, white sanded patch with a soft thin outline is clearly visible. A hand holds a flashlight nearly flat against the wall beside it, and a wide, clearly outlined beam of light sweeps across the whole patch.
