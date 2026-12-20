@@ -87,6 +87,15 @@
     { "name": "Dust mask", "cost": "$5-$15" }
   ],
   "practiceStep": "Before touching the wall, practice on a piece of cardboard or a scrap of drywall: spread a thin coat of compound, then smooth it by holding the knife at a low angle and pressing harder toward the outer edge so the patch fades into the surface.",
+  "steps": [
+    { "text": "Check the size. These steps are for a hole no bigger than your hand. Trim away loose paper and crumbs with a sharp blade, only as deep as the loose material, then wipe the area clean." },
+    { "text": "Peel the backing off the self-adhesive patch, center it over the hole and press it down firmly all around." },
+    { "text": "Spread a thin coat of compound over the whole patch. Hold the knife at a low angle and press harder at the outer edge, so the coat fades into the wall." },
+    { "text": "Let it dry completely. The label on the tub or tube says how long. Then put on your dust mask and lightly sand off any ridges." },
+    { "text": "Spread a second thin coat that reaches about 2 inches past the first one. Let it dry completely. Add a third thin coat if you can still see the patch." },
+    { "text": "With your mask on, sand lightly until you can't feel an edge. Wipe off the dust, then hold a light at a low angle to the wall to look for bumps." },
+    { "text": "Prime the patch, let it dry, then paint. Painting the whole wall section hides the repair best." }
+  ],
   "commonMistakes": [
     "Putting on one thick coat. Several thin coats dry better and sand smoother.",
     "Not feathering the edges, which leaves a visible ridge. Each coat should reach a little farther than the last.",

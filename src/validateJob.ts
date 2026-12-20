@@ -92,6 +92,18 @@ function checkHazards(questions: Obj[], notApplicable: Obj[], name: string): str
   return problems
 }
 
+function checkSteps(steps: unknown, name: string): string[] {
+  if (steps === undefined) return []
+  if (!Array.isArray(steps)) return [`${name}: 'steps' must be a list.`]
+  return steps.flatMap((step: unknown, i) => {
+    if (!isObject(step) || !hasText(step.text)) return [`${name}: step ${i + 1} needs text.`]
+    if (step.image !== undefined && !hasText(step.alt)) {
+      return [`${name}: step ${i + 1} has a picture but no 'alt' description of it.`]
+    }
+    return []
+  })
+}
+
 // Returns a list of plain-English problems. An empty list means the job is fine.
 export function validateJob(job: unknown): string[] {
   if (!isObject(job)) return ['This job file isn’t a valid job (expected an object with fields).']
@@ -104,5 +116,6 @@ export function validateJob(job: unknown): string[] {
     ...checkQuestions(questions, name),
     ...checkRules(rules, questions, name),
     ...checkHazards(questions, notApplicable, name),
+    ...checkSteps(job.steps, name),
   ]
 }

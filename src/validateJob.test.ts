@@ -140,3 +140,24 @@ describe('validateJob', () => {
     expect(validateJob(null)).toHaveLength(1)
   })
 })
+
+describe('validateJob steps', () => {
+  test('steps are optional, and a step with a picture and a description is fine', () => {
+    const job = validJob()
+    job.steps = [{ text: 'Clean it.' }, { text: 'Patch it.', image: 'steps/a.webp', alt: 'A patch.' }]
+    expect(validateJob(job)).toEqual([])
+  })
+
+  test('names a step with no words', () => {
+    expect(problemsFor((job) => (job.steps = [{ text: ' ' }]))).toContain('step 1 needs text')
+  })
+
+  test('names a picture with no description', () => {
+    const text = problemsFor((job) => (job.steps = [{ text: 'Clean it.', image: 'steps/a.webp' }]))
+    expect(text).toContain("step 1 has a picture but no 'alt'")
+  })
+
+  test('names steps that are not a list', () => {
+    expect(problemsFor((job) => (job.steps = 'Clean it.'))).toContain("'steps' must be a list")
+  })
+})

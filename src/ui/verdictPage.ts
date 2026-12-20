@@ -1,4 +1,4 @@
-import type { Decision, Job } from '../types'
+import type { Decision, Job, Step } from '../types'
 import { verdictLabel } from '../verdict'
 import { element } from './dom'
 import { icon } from './icons'
@@ -44,10 +44,30 @@ function consideredSection(job: Job): HTMLElement {
   return section('What we considered', bulletList(job.notApplicable.map((entry) => `${entry.hazard}: ${entry.reason}`)))
 }
 
+function stepList(steps: Step[]): HTMLElement {
+  const list = element('ol', undefined, 'steps')
+  for (const step of steps) {
+    const item = element('li', step.text)
+    if (step.image) {
+      const image = element('img')
+      // BASE_URL because the live site sits in a subfolder, not at the domain root.
+      image.src = import.meta.env.BASE_URL + step.image
+      image.alt = step.alt ?? ''
+      image.width = 1200
+      image.height = 900
+      image.setAttribute('loading', 'lazy')
+      item.append(image)
+    }
+    list.append(item)
+  }
+  return list
+}
+
 // How-to sections are for jobs you can try or practice. Not for Stop or Call a pro.
 function howToSections(job: Job): HTMLElement[] {
   const tools = job.tools.map((tool) => `${tool.name}: ${tool.cost}${tool.note ? `. ${tool.note}` : ''}`)
   return [
+    ...(job.steps?.length ? [section('Steps', stepList(job.steps))] : []),
     section('Tools you’ll need (rough cost)', bulletList(tools)),
     section('A practice step', element('p', job.practiceStep)),
     section('Common mistakes', bulletList(job.commonMistakes)),

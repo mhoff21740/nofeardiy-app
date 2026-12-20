@@ -50,6 +50,13 @@ export interface Tool {
   note?: string
 }
 
+// One numbered how-to step. A picture is optional, but never without a description.
+export interface Step {
+  text: string
+  image?: string // path under public/, like "steps/drywall-patch-hole/1.webp"
+  alt?: string
+}
+
 export interface Job {
   id: string
   title: string
@@ -64,6 +71,7 @@ export interface Job {
   practiceStep: string
   commonMistakes: string[]
   goodEnough: string
+  steps?: Step[]
 }
 
 export interface StopNote {

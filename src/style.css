@@ -270,6 +270,44 @@ li {
   font-size: 0.95rem;
 }
 
+/* Numbered how-to steps */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.5rem;
+  background: var(--tape);
+  border-radius: 50%;
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+.steps img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-top: 0.75rem;
+  border-radius: 0.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

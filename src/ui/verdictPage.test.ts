@@ -100,3 +100,38 @@ describe('encouragement', () => {
     expect(root.querySelector('svg')).toBeNull()
   })
 })
+
+describe('numbered steps', () => {
+  const withSteps = {
+    ...job,
+    steps: [{ text: 'Trim the loose paper.' }, { text: 'Stick on the patch.', image: 'steps/x/2.webp', alt: 'A mesh patch.' }],
+  }
+
+  function drawSteps(verdict: Verdict): HTMLElement {
+    const root = document.createElement('div')
+    renderVerdict(root, withSteps, verdict === 'stop' ? stopDecision : { verdict, reasons: ['Because.'], stopNotes: [] })
+    return root
+  }
+
+  test.each(['try-it', 'practice-first'] as const)('%s shows the steps in order, with their pictures', (verdict) => {
+    const root = drawSteps(verdict)
+    const items = root.querySelectorAll('ol.steps li')
+    expect(items).toHaveLength(2)
+    expect(items[0].textContent).toBe('Trim the loose paper.')
+    expect(items[0].querySelector('img')).toBeNull()
+    const image = items[1].querySelector('img')
+    expect(image?.getAttribute('src')).toBe(`${import.meta.env.BASE_URL}steps/x/2.webp`)
+    expect(image?.getAttribute('alt')).toBe('A mesh patch.')
+    expect(image?.getAttribute('loading')).toBe('lazy')
+  })
+
+  test.each(['call-a-pro', 'stop'] as const)('%s shows no steps', (verdict) => {
+    expect(drawSteps(verdict).querySelector('ol.steps')).toBeNull()
+  })
+
+  test('a job without steps has no Steps section', () => {
+    const root = document.createElement('div')
+    renderVerdict(root, { ...job, steps: undefined }, practiceDecision)
+    expect(root.querySelector('ol.steps')).toBeNull()
+  })
+})
