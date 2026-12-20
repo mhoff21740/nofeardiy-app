@@ -8,7 +8,7 @@ const modules = import.meta.glob('./*.json', { eager: true, import: 'default' })
 const jobFiles = Object.entries(modules) as [string, Job][]
 
 // Lists the picture files without loading them.
-const pictures = Object.keys(import.meta.glob('../../public/{steps,signs,compare}/**/*.webp')).map((path) =>
+const pictures = Object.keys(import.meta.glob('../../public/{steps,signs,compare,tools}/**/*.webp')).map((path) =>
   path.replace('../../public/', ''),
 )
 
@@ -53,6 +53,10 @@ describe('job files', () => {
     test('has steps, and every step has a picture that exists under public/', () => {
       expect(job.steps?.length).toBeGreaterThan(0)
       for (const step of job.steps ?? []) expect(pictures).toContain(step.image)
+    })
+
+    test('every tool has a picture that exists under public/', () => {
+      for (const tool of job.tools) expect(pictures, tool.name).toContain(tool.image)
     })
 
     test('passes validation with no problems', () => {

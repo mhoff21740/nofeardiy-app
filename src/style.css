@@ -369,3 +369,22 @@ li {
     padding-top: 2.5rem;
   }
 }
+
+.tools {
+  list-style: none;
+  padding: 0;
+}
+
+.tools li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.tools img {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: contain;
+  border-radius: 0.5rem;
+}

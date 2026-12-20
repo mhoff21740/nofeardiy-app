@@ -208,3 +208,30 @@ A side cutaway of a switch box inside a wall, box drawn large and filling the fr
 
 **`public/compare/light-switch-replace-fold-bad.webp`**
 The identical cutaway, but the black wire is crushed flat between the back of the switch body and the back of the box, bunched in a tight tangle. The crushed spot is in the middle of the picture, large, with split insulation and bright copper showing.
+
+# Picture prompts: one small picture per tool
+
+Paste this whole section into Codex, with Codex opened in this repo. Generate 20 pictures into `public/tools/`.
+
+**Every picture, same style as `public/steps/drywall-patch-hole/3.webp`:** flat illustration of one object (or the pair named) on a plain `#f3ece0` background, centered with a little empty margin, even dark ink outlines (`#2a2622`), flat fills, tape-measure yellow `#f2b705` for handles and accents. No hands, no gradients, no cast shadows, no words, letters, numbers or logos (a plain unmarked tape-measure strip is fine). Each must be recognizable at 56 px wide. Square 600x600 WebP under 40 KB. Save straight into this repository at the path given, and change no other file. When done, list the files you saved and their sizes.
+
+1. `public/tools/tape-measure.webp`: a retractable tape measure with the tape pulled out a short way
+2. `public/tools/utility-knife.webp`: a retractable utility knife with the blade out, and a small stack of spare blades beside it
+3. `public/tools/t-square.webp`: a long drywall T-square, shown at an angle
+4. `public/tools/jab-saw.webp`: a drywall jab saw, a short pointed blade with a handle
+5. `public/tools/drywall-rasp.webp`: a flat drywall rasp (a flat file) next to a rectangular sanding block
+6. `public/tools/screws-and-drill.webp`: a cordless drill with a few drywall screws beside it
+7. `public/tools/dust-mask.webp`: a disposable dust mask with a yellow strap
+8. `public/tools/drywall-sheet.webp`: a large flat sheet of drywall leaning at a slight angle, one corner showing the white core between the paper faces
+9. `public/tools/mesh-patch.webp`: a square self-adhesive mesh patch, a fine open grid
+10. `public/tools/joint-compound.webp`: a plastic tub of joint compound with the lid off, off-white compound inside
+11. `public/tools/putty-and-taping-knife.webp`: a small putty knife and a wide 6-inch taping knife side by side
+12. `public/tools/sanding-sponge.webp`: a rectangular fine sanding sponge
+13. `public/tools/primer-and-paint.webp`: a paint can with a brush resting on top, plain unmarked can
+14. `public/tools/voltage-tester.webp`: a non-contact voltage tester, a pen-shaped tool with a small light at the tip
+15. `public/tools/screwdrivers.webp`: a flathead and a Phillips screwdriver crossed
+16. `public/tools/switch.webp`: a plain white toggle light switch, front view
+17. `public/tools/wire-strippers.webp`: a pair of wire strippers with yellow handles
+18. `public/tools/needle-nose-pliers.webp`: a pair of needle-nose pliers with yellow handles
+19. `public/tools/tape-rolls.webp`: a roll of black electrical tape next to a roll of blue painter's tape
+20. `public/tools/phone.webp`: a phone seen from the back, camera visible

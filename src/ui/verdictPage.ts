@@ -18,6 +18,18 @@ function bulletList(items: string[]): HTMLElement {
   return list
 }
 
+// Tools get a small decorative picture: the name beside it already says what it is.
+function toolList(tools: Job['tools']): HTMLElement {
+  const list = element('ul', undefined, 'tools')
+  for (const tool of tools) {
+    const item = element('li')
+    if (tool.image) item.append(picture(tool.image, ''))
+    item.append(element('span', `${tool.name}: ${tool.cost}${tool.note ? `. ${tool.note}` : ''}`))
+    list.append(item)
+  }
+  return list
+}
+
 function stopSections(decision: Decision): HTMLElement[] {
   return decision.stopNotes.map((note) => {
     const box = element('section', undefined, 'stop-note')
@@ -69,10 +81,9 @@ function comparisonBox(comparison: Comparison): HTMLElement {
 
 // How-to sections are for jobs you can try or practice. Not for Stop or Call a pro.
 function howToSections(job: Job): HTMLElement[] {
-  const tools = job.tools.map((tool) => `${tool.name}: ${tool.cost}${tool.note ? `. ${tool.note}` : ''}`)
   return [
     ...(job.steps?.length ? [section('Steps', stepList(job.steps))] : []),
-    section('Tools you’ll need (rough cost)', bulletList(tools)),
+    section('Tools you’ll need (rough cost)', toolList(job.tools)),
     section('A practice step', element('p', job.practiceStep)),
     section('Common mistakes', bulletList(job.commonMistakes), ...(job.comparisons ?? []).map(comparisonBox)),
     section('How to tell it’s good enough', element('p', job.goodEnough)),

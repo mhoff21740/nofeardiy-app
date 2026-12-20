@@ -50,6 +50,7 @@ export interface Tool {
   name: string
   cost: string // rough US dollars, like "$12–$20"
   note?: string
+  image?: string // small picture of the tool; path under public/. Decorative, the name is beside it.
 }
 
 // One numbered how-to step. A picture is optional, but never without a description.

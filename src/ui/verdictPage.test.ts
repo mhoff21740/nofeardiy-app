@@ -159,3 +159,15 @@ describe('comparisons', () => {
     expect(root.querySelector('.comparison')).toBeNull()
   })
 })
+
+describe('tool pictures', () => {
+  test('shows a decorative picture beside each tool that has one', () => {
+    const root = document.createElement('div')
+    const tools = [{ name: 'Tape measure', cost: '$5', image: 'tools/tape-measure.webp' }, { name: 'Rag', cost: '$1' }]
+    renderVerdict(root, { ...job, tools }, practiceDecision)
+    const items = Array.from(root.querySelectorAll('ul.tools li'))
+    expect(items.map((i) => i.querySelectorAll('img').length)).toEqual([1, 0])
+    expect(items[0].querySelector('img')?.getAttribute('alt')).toBe('')
+    expect(items[0].textContent).toContain('Tape measure')
+  })
+})
