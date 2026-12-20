@@ -198,3 +198,13 @@ A switch box seen from the side with the wires folded in neat gentle loops behin
 The same side view with a wire squashed and pinched between the metal switch strap and the edge of the box, its insulation damaged.
 
 When done, list the files you saved and their sizes.
+
+## Redo: wires behind the switch
+
+Paste this section into Codex. Replace both `light-switch-replace-fold` pictures, same style and size as above, and change no other file.
+
+**`public/compare/light-switch-replace-fold-good.webp`**
+A side cutaway of a switch box inside a wall, box drawn large and filling the frame. The switch is pushed almost all the way in, its strap nearly flat against the wall. Clearly visible behind the switch body: the black, white and bare copper wires each folded back and forth in loose Z-shaped bends, with open space around them.
+
+**`public/compare/light-switch-replace-fold-bad.webp`**
+The identical cutaway, but the black wire is crushed flat between the back of the switch body and the back of the box, bunched in a tight tangle. The crushed spot is in the middle of the picture, large, with split insulation and bright copper showing.

@@ -98,6 +98,22 @@
     { "text": "Hold the piece up to check the fit. If it's tight, trim a little more instead of forcing it.", "image": "steps/drywall-cut-fit/8.webp", "alt": "Two hands hold the cut piece in the wall opening, with a thin gap around the edges." },
     { "text": "Drive screws into the studs about every 16 inches, at least 3/8 inch in from the edges. Stop when each head sits just below the paper without breaking it.", "image": "steps/drywall-cut-fit/9.webp", "alt": "A cordless drill drives a screw into drywall, in a straight row of screws over a stud." }
   ],
+  "comparisons": [
+    {
+      "caption": "Gap around the piece",
+      "good": "compare/drywall-cut-fit-gap-good.webp",
+      "goodAlt": "A new drywall piece in the opening with a thin, even gap on all four sides.",
+      "bad": "compare/drywall-cut-fit-gap-bad.webp",
+      "badAlt": "A drywall piece forced into a tight opening, with one edge torn and crumbling."
+    },
+    {
+      "caption": "Screw depth",
+      "good": "compare/drywall-cut-fit-screw-good.webp",
+      "goodAlt": "A screw head just below the surface in a smooth dimple, with the paper unbroken.",
+      "bad": "compare/drywall-cut-fit-screw-bad.webp",
+      "badAlt": "A screw driven too deep, with torn paper and the chalky core showing."
+    }
+  ],
   "commonMistakes": [
     "Cutting too tight. Leave about 1/8 inch of room at the edges; small gaps get covered by joint compound later, and forcing a tight piece in can crumble the edge.",
     "Measuring once. Measure the opening in more than one place, because openings are rarely perfectly square.",

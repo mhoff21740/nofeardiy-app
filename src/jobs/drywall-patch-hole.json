@@ -100,6 +100,22 @@
     { "text": "With your mask on, sand lightly until you can't feel an edge. Wipe off the dust, then hold a light at a low angle to the wall to look for bumps.", "image": "steps/drywall-patch-hole/6.webp", "alt": "A flashlight held close to the wall shines across the sanded patch." },
     { "text": "Prime the patch, let it dry, then paint. Painting the whole wall section hides the repair best.", "image": "steps/drywall-patch-hole/7.webp", "alt": "A paint roller rolls paint over the wall where the patch was." }
   ],
+  "comparisons": [
+    {
+      "caption": "Edge of the patch, under a light held low",
+      "good": "compare/drywall-patch-hole-edge-good.webp",
+      "goodAlt": "A light skimming across the wall shows a flat surface with no visible patch.",
+      "bad": "compare/drywall-patch-hole-edge-bad.webp",
+      "badAlt": "A light skimming across the wall shows a raised ridge around the patch, casting a shadow."
+    },
+    {
+      "caption": "Coat thickness, seen from the side",
+      "good": "compare/drywall-patch-hole-coats-good.webp",
+      "goodAlt": "Two thin, flat coats of compound over the mesh, fading to nothing at the edges.",
+      "bad": "compare/drywall-patch-hole-coats-bad.webp",
+      "badAlt": "One thick, lumpy mound of compound over the mesh, with cracks in it."
+    }
+  ],
   "commonMistakes": [
     "Putting on one thick coat. Several thin coats dry better and sand smoother.",
     "Not feathering the edges, which leaves a visible ridge. Each coat should reach a little farther than the last.",

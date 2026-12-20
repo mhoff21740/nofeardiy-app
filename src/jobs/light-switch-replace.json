@@ -101,6 +101,15 @@
     { "text": "Fold the wires back into the box without pinching them, screw the switch in and put the cover plate on.", "image": "steps/light-switch-replace/8.webp", "alt": "Two hands press the wired switch back into the box with the wires folded behind it." },
     { "text": "Turn the breaker on and flip the switch several times. If it buzzes, sparks or the plate gets warm, turn the breaker off and call an electrician.", "image": "steps/light-switch-replace/9.webp", "alt": "A hand flips the switch and the ceiling light comes on." }
   ],
+  "comparisons": [
+    {
+      "caption": "Which way the wire hook goes",
+      "good": "compare/light-switch-replace-hook-good.webp",
+      "goodAlt": "A wire hooked clockwise around a screw, coming in from the lower left.",
+      "bad": "compare/light-switch-replace-hook-bad.webp",
+      "badAlt": "A wire hooked counterclockwise around a screw, coming in from the lower right."
+    }
+  ],
   "commonMistakes": [
     "Trusting the breaker label and not testing at the switch with a voltage tester.",
     "Working with the power on \"just for a second.\"",
