@@ -22,9 +22,9 @@ describe('job files', () => {
     expect(jobFiles.length).toBeGreaterThan(0)
   })
 
-  test('the patch job has pictures on its steps', () => {
+  test('every step of the patch job has a picture', () => {
     const patch = jobFiles.map(([, j]) => j).find((j) => j.id === 'drywall-patch-hole')
-    expect(patch?.steps?.filter((s) => s.image).length).toBeGreaterThanOrEqual(5)
+    expect(patch?.steps?.filter((s) => s.image).length).toBe(patch?.steps?.length)
   })
 
   test('includes the patch-a-small-hole job', () => {
