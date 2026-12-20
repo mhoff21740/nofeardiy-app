@@ -83,12 +83,12 @@
   "defaultVerdict": "try-it",
   "defaultReason": "It's a small surface repair with nothing dangerous in the way. The worst mistake is a lumpy patch, and you can sand it off and try again.",
   "tools": [
-    { "name": "Self-adhesive patch (mesh or metal)", "cost": "$4-$10", "note": "Slightly bigger than the hole." },
-    { "name": "Lightweight spackle or joint compound", "cost": "$6-$15" },
-    { "name": "Putty knife and a 6-inch taping knife", "cost": "$8-$20" },
-    { "name": "Fine sanding sponge", "cost": "$4-$8" },
-    { "name": "Primer and paint to match", "cost": "$15-$35", "note": "Bare compound shows through paint if you skip primer." },
-    { "name": "Dust mask", "cost": "$5-$15" }
+    { "name": "Self-adhesive patch (mesh or metal)", "image": "tools/mesh-patch.webp", "cost": "$4-$10", "note": "Slightly bigger than the hole." },
+    { "name": "Lightweight spackle or joint compound", "image": "tools/joint-compound.webp", "cost": "$6-$15" },
+    { "name": "Putty knife and a 6-inch taping knife", "image": "tools/putty-and-taping-knife.webp", "cost": "$8-$20" },
+    { "name": "Fine sanding sponge", "image": "tools/sanding-sponge.webp", "cost": "$4-$8" },
+    { "name": "Primer and paint to match", "image": "tools/primer-and-paint.webp", "cost": "$15-$35", "note": "Bare compound shows through paint if you skip primer." },
+    { "name": "Dust mask", "image": "tools/dust-mask.webp", "cost": "$5-$15" }
   ],
   "practiceStep": "Before touching the wall, practice on a piece of cardboard or a scrap of drywall: spread a thin coat of compound, then smooth it by holding the knife at a low angle and pressing harder toward the outer edge so the patch fades into the surface.",
   "steps": [

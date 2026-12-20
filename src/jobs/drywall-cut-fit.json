@@ -77,14 +77,14 @@
   "defaultVerdict": "practice-first",
   "defaultReason": "Nothing dangerous came up, but a first cut is easy to get wrong and a sheet of board costs real money. Practice on scrap first. You can check the fit before you screw anything in, so mistakes are cheap if you rehearse.",
   "tools": [
-    { "name": "Tape measure", "cost": "$5-$10", "note": "You already know how to use this." },
-    { "name": "Utility knife with spare blades", "cost": "$8-$15", "note": "Use a sharp blade; dull ones tear the paper." },
-    { "name": "4-foot drywall T-square or straightedge", "cost": "$15-$30", "note": "Guides the knife in a straight line." },
-    { "name": "Drywall saw (jab saw)", "cost": "$8-$15", "note": "For notches and cut-outs." },
-    { "name": "Drywall rasp or sanding block", "cost": "$5-$12", "note": "Smooths the cut edge." },
-    { "name": "Drywall screws and a drill", "cost": "$8-$12 for screws; borrow the drill", "note": "Screw heads should sit just below the paper." },
-    { "name": "Dust mask", "cost": "$5-$15" },
-    { "name": "Sheet of 1/2-inch drywall (4 by 8 ft)", "cost": "$15-$25", "note": "Buy one extra to practice on if the budget allows." }
+    { "name": "Tape measure", "image": "tools/tape-measure.webp", "cost": "$5-$10", "note": "You already know how to use this." },
+    { "name": "Utility knife with spare blades", "image": "tools/utility-knife.webp", "cost": "$8-$15", "note": "Use a sharp blade; dull ones tear the paper." },
+    { "name": "4-foot drywall T-square or straightedge", "image": "tools/t-square.webp", "cost": "$15-$30", "note": "Guides the knife in a straight line." },
+    { "name": "Drywall saw (jab saw)", "image": "tools/jab-saw.webp", "cost": "$8-$15", "note": "For notches and cut-outs." },
+    { "name": "Drywall rasp or sanding block", "image": "tools/drywall-rasp.webp", "cost": "$5-$12", "note": "Smooths the cut edge." },
+    { "name": "Drywall screws and a drill", "image": "tools/screws-and-drill.webp", "cost": "$8-$12 for screws; borrow the drill", "note": "Screw heads should sit just below the paper." },
+    { "name": "Dust mask", "image": "tools/dust-mask.webp", "cost": "$5-$15" },
+    { "name": "Sheet of 1/2-inch drywall (4 by 8 ft)", "image": "tools/drywall-sheet.webp", "cost": "$15-$25", "note": "Buy one extra to practice on if the budget allows." }
   ],
   "practiceStep": "Make a cardboard template of the opening first and test that it fits. Then practice the full cut on a scrap piece: line up the straightedge, score through the face paper and slightly into the core, snap the board back, then cut the back paper to finish.",
   "steps": [

@@ -81,13 +81,13 @@
   "defaultVerdict": "practice-first",
   "defaultReason": "Practice with an unwired switch first so you know how the terminals work.",
   "tools": [
-    { "name": "Non-contact voltage tester", "cost": "$15-$30", "note": "Check it on something you know is live before you trust it." },
-    { "name": "Screwdrivers (flathead and Phillips)", "cost": "$10-$20" },
-    { "name": "Replacement switch (same type as the old one)", "cost": "$2-$10", "note": "Single-pole and 3-way switches aren't interchangeable. Take a photo of the old switch to match it." },
-    { "name": "Wire strippers", "cost": "$10-$20" },
-    { "name": "Needle-nose pliers", "cost": "$8-$15", "note": "For bending the wire hooks." },
-    { "name": "Electrical tape and painter's tape", "cost": "$4-$8", "note": "Tape the breaker off and label the wires." },
-    { "name": "Phone for photos", "cost": "$0" }
+    { "name": "Non-contact voltage tester", "image": "tools/voltage-tester.webp", "cost": "$15-$30", "note": "Check it on something you know is live before you trust it." },
+    { "name": "Screwdrivers (flathead and Phillips)", "image": "tools/screwdrivers.webp", "cost": "$10-$20" },
+    { "name": "Replacement switch (same type as the old one)", "image": "tools/switch.webp", "cost": "$2-$10", "note": "Single-pole and 3-way switches aren't interchangeable. Take a photo of the old switch to match it." },
+    { "name": "Wire strippers", "image": "tools/wire-strippers.webp", "cost": "$10-$20" },
+    { "name": "Needle-nose pliers", "image": "tools/needle-nose-pliers.webp", "cost": "$8-$15", "note": "For bending the wire hooks." },
+    { "name": "Electrical tape and painter's tape", "image": "tools/tape-rolls.webp", "cost": "$4-$8", "note": "Tape the breaker off and label the wires." },
+    { "name": "Phone for photos", "image": "tools/phone.webp", "cost": "$0" }
   ],
   "practiceStep": "Before you disconnect anything, photograph the wires, and mark each one with tape so you can match them to the new switch. If you can, handle a spare, unwired switch first to see where the terminals are and how the screws grip a wire.",
   "steps": [
