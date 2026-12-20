@@ -17,7 +17,9 @@
       "hazard": "electrical",
       "text": "Is there any spot where you'd cut or screw that you can't confirm is clear of wires, outlet boxes or switch boxes?",
       "why": "A knife, saw or screw that hits a wire can shock you or start a hidden fire risk inside the wall.",
-      "stopGuidance": "Don't cut or screw yet. Shine a flashlight into every stud bay (the gap between two studs) and follow where each wire runs. Mark those runs so you can keep screws and cuts away from them. If you still can't tell, turn off the circuits at the breaker, or ask an electrician to look."
+      "stopGuidance": "Don't cut or screw yet. Shine a flashlight into every stud bay (the gap between two studs) and follow where each wire runs. Mark those runs so you can keep screws and cuts away from them. If you still can't tell, turn off the circuits at the breaker, or ask an electrician to look.",
+      "image": "signs/wires-in-wall.webp",
+      "alt": "A flashlight shows a cable running through wall studs into a switch box."
     },
     {
       "id": "pipes",
@@ -25,7 +27,9 @@
       "hazard": "plumbing",
       "text": "Is there any spot where you'd cut or screw that you can't confirm is clear of water or gas pipes?",
       "why": "Puncturing a water pipe floods the wall, and a damaged gas pipe is a leak and fire danger.",
-      "stopGuidance": "Don't cut or screw yet. Look behind the area with a flashlight and trace every pipe. If you smell gas at any point, leave the house and call your gas company from outside. If you can't tell where the pipes run, a plumber can check before you cover them."
+      "stopGuidance": "Don't cut or screw yet. Look behind the area with a flashlight and trace every pipe. If you smell gas at any point, leave the house and call your gas company from outside. If you can't tell where the pipes run, a plumber can check before you cover them.",
+      "image": "signs/pipes-in-wall.webp",
+      "alt": "A flashlight shows a copper water pipe and a black gas pipe running between wall studs."
     },
     {
       "id": "old-material",
@@ -41,7 +45,9 @@
       "hazard": "moisture-mold",
       "text": "Do you see water stains, soft or crumbly spots, or mold on the wall, the board or the framing?",
       "why": "New board over a damp or moldy wall traps the problem, and the mold keeps growing behind it.",
-      "stopGuidance": "Find and fix where the water is coming from first. The EPA advises drying wet material within 24 to 48 hours to prevent mold. If mold covers more than about a 3 by 3 foot patch, or the water was sewage or otherwise contaminated, call a professional."
+      "stopGuidance": "Find and fix where the water is coming from first. The EPA advises drying wet material within 24 to 48 hours to prevent mold. If mold covers more than about a 3 by 3 foot patch, or the water was sewage or otherwise contaminated, call a professional.",
+      "image": "signs/moisture.webp",
+      "alt": "A wall with a brown water stain, dark mold spots and bubbled, crumbling paint."
     },
     {
       "id": "cut-before",

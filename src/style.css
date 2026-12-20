@@ -311,7 +311,10 @@ li {
 .sign {
   display: block;
   max-width: 100%;
+  width: auto;
   height: auto;
+  max-height: 22vh; /* keeps the Not sure button on screen on a small phone */
+  margin: 0 auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }

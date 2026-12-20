@@ -8,7 +8,7 @@ const modules = import.meta.glob('./*.json', { eager: true, import: 'default' })
 const jobFiles = Object.entries(modules) as [string, Job][]
 
 // Lists the picture files without loading them.
-const pictures = Object.keys(import.meta.glob('../../public/steps/**/*.webp')).map((path) =>
+const pictures = Object.keys(import.meta.glob('../../public/{steps,signs}/**/*.webp')).map((path) =>
   path.replace('../../public/', ''),
 )
 
@@ -57,6 +57,12 @@ describe('job files', () => {
 
     test('passes validation with no problems', () => {
       expect(validateJob(job)).toEqual([])
+    })
+
+    test('every safety question picture exists under public/', () => {
+      for (const q of job.questions) {
+        if (q.kind === 'safety' && q.image) expect(pictures).toContain(q.image)
+      }
     })
 
     test('every safety question gives Stop for yes and for not-sure', () => {

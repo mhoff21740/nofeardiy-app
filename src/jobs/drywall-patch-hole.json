@@ -17,7 +17,9 @@
       "hazard": "electrical",
       "text": "Is the hole next to an outlet, switch or light fixture, or is there any chance you can't rule out wires right behind it?",
       "why": "Poking, scraping or screwing near hidden wires can shock you, and a hole caused by something electrical can mean a hidden fault.",
-      "stopGuidance": "Don't poke around in the hole. Turn off the circuit at the breaker and look inside with a flashlight. If a wire is exposed or damaged, or the hole was caused by something electrical like a sparking outlet, call an electrician before patching."
+      "stopGuidance": "Don't poke around in the hole. Turn off the circuit at the breaker and look inside with a flashlight. If a wire is exposed or damaged, or the hole was caused by something electrical like a sparking outlet, call an electrician before patching.",
+      "image": "signs/outlet-near-hole.webp",
+      "alt": "A hole in a wall right beside an electrical outlet."
     },
     {
       "id": "old-surface",
@@ -33,7 +35,9 @@
       "hazard": "moisture-mold",
       "text": "Do you see a water stain, soft or crumbly spots, or mold around the hole?",
       "why": "A patch over a damp or moldy wall hides the problem, and it keeps getting worse behind the patch.",
-      "stopGuidance": "Find and fix where the water is coming from first. The EPA advises drying wet material within 24 to 48 hours to prevent mold. If mold covers more than about a 3 by 3 foot patch, or the water was sewage or otherwise contaminated, call a professional."
+      "stopGuidance": "Find and fix where the water is coming from first. The EPA advises drying wet material within 24 to 48 hours to prevent mold. If mold covers more than about a 3 by 3 foot patch, or the water was sewage or otherwise contaminated, call a professional.",
+      "image": "signs/moisture.webp",
+      "alt": "A wall with a brown water stain, dark mold spots and bubbled, crumbling paint."
     },
     {
       "id": "bigger-than-hand",

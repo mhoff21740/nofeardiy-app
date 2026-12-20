@@ -25,7 +25,9 @@
       "hazard": "electrical",
       "text": "Do you see scorched, melted or crumbling wires or switch, a cover plate that's warm or hot, sparks, a burning smell, or wire marked \"Al\" or \"Aluminum\"?",
       "why": "These are signs of a loose, overheating or older-type connection, and a fire can start inside the wall without any warning.",
-      "stopGuidance": "Leave the switch alone and call an electrician. If the wiring is aluminum, the CPSC advises using only switches and outlets labeled CO/ALR, and having a qualified electrician do the repair."
+      "stopGuidance": "Leave the switch alone and call an electrician. If the wiring is aluminum, the CPSC advises using only switches and outlets labeled CO/ALR, and having a qualified electrician do the repair.",
+      "image": "signs/scorched-switch.webp",
+      "alt": "A switch plate with scorch marks, a melted corner and a wisp of smoke."
     },
     {
       "id": "wet-box",
@@ -33,7 +35,9 @@
       "hazard": "moisture-mold",
       "text": "Is the switch box or the wall around it wet, rusty or moldy?",
       "why": "Water and electricity together are dangerous, and moisture usually means a leak you haven't found yet.",
-      "stopGuidance": "Turn off the circuit at the breaker and don't touch the switch. Find and fix where the water is coming from, let the area dry, and have an electrician check the box. If mold covers more than about a 3 by 3 foot patch, call a professional too."
+      "stopGuidance": "Turn off the circuit at the breaker and don't touch the switch. Find and fix where the water is coming from, let the area dry, and have an electrician check the box. If mold covers more than about a 3 by 3 foot patch, call a professional too.",
+      "image": "signs/wet-box.webp",
+      "alt": "A rusty, wet switch box with a water stain and mold around it."
     },
     {
       "id": "switched-before",

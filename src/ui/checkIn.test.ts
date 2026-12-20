@@ -89,7 +89,8 @@ test('a tape-measure ruler shows one tick per question and fills up to the curre
 
 test('a safety question with a picture shows it with the examples-only line', () => {
   const root = document.createElement('div')
-  const [first, ...rest] = job.questions
+  const [first, ...others] = job.questions
+  const rest = others.map((q) => ({ ...q, image: undefined }))
   renderCheckIn(root, { ...job, questions: [{ ...(first as SafetyQuestion), image: 'signs/a.webp', alt: 'A stain.' }, ...rest] }, vi.fn())
   expect(root.querySelector('img.sign')?.getAttribute('src')).toBe(`${import.meta.env.BASE_URL}signs/a.webp`)
   expect(root.querySelector('img.sign')?.getAttribute('alt')).toBe('A stain.')
