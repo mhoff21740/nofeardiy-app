@@ -325,6 +325,39 @@ li {
   font-size: 1rem;
 }
 
+.comparison {
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.comparison h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.05rem;
+}
+
+.comparison img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+/* The words carry the meaning; the colored bar is only extra help. */
+.label {
+  margin: 0.75rem 0 0.25rem;
+  padding-left: 0.5rem;
+  border-left: 0.35rem solid #1d7a34;
+  font-weight: 700;
+}
+
+.label.bad {
+  border-color: #8f1d17;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

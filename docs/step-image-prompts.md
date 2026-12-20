@@ -152,3 +152,49 @@ A toggle switch with its cover plate, with brown and black scorch marks around i
 An open electrical switch box in a wall with the cover removed, orange rust on the metal box, water droplets, a water stain on the wall around it, and a few dark mold spots. No hands.
 
 When done, list the files you saved and their sizes.
+
+---
+
+# Picture prompts: good next to bad
+
+Paste this whole section into Codex, with Codex opened in this repo. Generate 12 pictures into `public/compare/`.
+
+**Same style as `public/steps/drywall-patch-hole/3.webp`:** flat instructional illustration, even dark ink outlines (`#2a2622`), flat fills, wall `#f3ece0`, tape-measure yellow `#f2b705` for tool handles. No gradients, no cast shadows, no words, letters, numbers, check marks, crosses, logos or watermarks. Each pair must use the same viewpoint, scale and framing so only the difference stands out, and that difference must be obvious on a small phone screen. 1200x900 WebP under 150 KB. Save straight into this repository at the path given, and change no other file.
+
+**`public/compare/drywall-cut-fit-gap-good.webp`**
+A new drywall piece sitting in a wall opening with a thin, even gap of bare wood visible on all four sides.
+
+**`public/compare/drywall-cut-fit-gap-bad.webp`**
+A drywall piece forced into an opening that is too small: one edge is crushed and crumbling and the board bulges outward.
+
+**`public/compare/drywall-cut-fit-screw-good.webp`**
+Extreme close-up of a screw head sitting just below the drywall surface in a small smooth dimple, paper unbroken.
+
+**`public/compare/drywall-cut-fit-screw-bad.webp`**
+Extreme close-up of a screw driven too deep: the paper around the head is torn and ragged and the white core shows.
+
+**`public/compare/drywall-patch-hole-edge-good.webp`**
+A finished patch seen with a flashlight skimming across the wall: the surface is perfectly flat and the edges fade into the wall with no line.
+
+**`public/compare/drywall-patch-hole-edge-bad.webp`**
+The same view of a patch with a hard raised ridge around its edge that casts a clear dark shadow line.
+
+**`public/compare/drywall-patch-hole-coats-good.webp`**
+Side cross-section of a wall with a mesh patch under two thin, flat layers of compound that taper smoothly to nothing at the edges.
+
+**`public/compare/drywall-patch-hole-coats-bad.webp`**
+Side cross-section of a wall with one very thick lumpy mound of compound over a mesh patch, with cracks across its surface.
+
+**`public/compare/light-switch-replace-hook-good.webp`**
+Extreme close-up of a bare copper wire hooked clockwise around a brass screw, the screw head facing the viewer: the wire enters from the bottom LEFT, goes UP the left side, over the top, and DOWN the right side. The screw is tight on the wire.
+
+**`public/compare/light-switch-replace-hook-bad.webp`**
+The same close-up hooked the wrong way, counterclockwise: the wire enters from the bottom RIGHT, goes UP the right side, over the top, and DOWN the left side, pushed out from under a loose screw.
+
+**`public/compare/light-switch-replace-fold-good.webp`**
+A switch box seen from the side with the wires folded in neat gentle loops behind the switch, nothing squeezed.
+
+**`public/compare/light-switch-replace-fold-bad.webp`**
+The same side view with a wire squashed and pinched between the metal switch strap and the edge of the box, its insulation damaged.
+
+When done, list the files you saved and their sizes.

@@ -167,3 +167,17 @@ describe('validateJob question pictures', () => {
     expect(problemsFor((job) => (job.questions[0].image = 'signs/a.webp'))).toContain("question 'wires' has a picture but no 'alt'")
   })
 })
+
+describe('validateJob comparisons', () => {
+  const full = { caption: 'Gap', good: 'compare/a.webp', goodAlt: 'Small gap.', bad: 'compare/b.webp', badAlt: 'Forced in.' }
+
+  test('a complete comparison is fine', () => {
+    const job = validJob()
+    job.comparisons = [full]
+    expect(validateJob(job)).toEqual([])
+  })
+
+  test('names what a comparison is missing', () => {
+    expect(problemsFor((job) => (job.comparisons = [{ ...full, badAlt: '' }]))).toContain("comparison 1 needs 'badAlt'")
+  })
+})

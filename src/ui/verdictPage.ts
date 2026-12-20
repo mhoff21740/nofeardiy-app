@@ -1,4 +1,4 @@
-import type { Decision, Job, Step } from '../types'
+import type { Comparison, Decision, Job, Step } from '../types'
 import { verdictLabel } from '../verdict'
 import { element, picture } from './dom'
 import { icon } from './icons'
@@ -55,6 +55,18 @@ function stepList(steps: Step[]): HTMLElement {
   return list
 }
 
+function comparisonBox(comparison: Comparison): HTMLElement {
+  const box = element('div', undefined, 'comparison')
+  box.append(
+    element('h3', comparison.caption),
+    element('p', 'Good', 'label good'),
+    picture(comparison.good, comparison.goodAlt),
+    element('p', 'Not this', 'label bad'),
+    picture(comparison.bad, comparison.badAlt),
+  )
+  return box
+}
+
 // How-to sections are for jobs you can try or practice. Not for Stop or Call a pro.
 function howToSections(job: Job): HTMLElement[] {
   const tools = job.tools.map((tool) => `${tool.name}: ${tool.cost}${tool.note ? `. ${tool.note}` : ''}`)
@@ -62,7 +74,7 @@ function howToSections(job: Job): HTMLElement[] {
     ...(job.steps?.length ? [section('Steps', stepList(job.steps))] : []),
     section('Tools you’ll need (rough cost)', bulletList(tools)),
     section('A practice step', element('p', job.practiceStep)),
-    section('Common mistakes', bulletList(job.commonMistakes)),
+    section('Common mistakes', bulletList(job.commonMistakes), ...(job.comparisons ?? []).map(comparisonBox)),
     section('How to tell it’s good enough', element('p', job.goodEnough)),
   ]
 }

@@ -107,6 +107,14 @@ function checkSteps(steps: unknown, name: string): string[] {
   })
 }
 
+function checkComparisons(comparisons: unknown, name: string): string[] {
+  return asList(comparisons).flatMap((entry: unknown, i) =>
+    ['caption', 'good', 'goodAlt', 'bad', 'badAlt']
+      .filter((field) => !isObject(entry) || !hasText(entry[field]))
+      .map((field) => `${name}: comparison ${i + 1} needs '${field}'.`),
+  )
+}
+
 // Returns a list of plain-English problems. An empty list means the job is fine.
 export function validateJob(job: unknown): string[] {
   if (!isObject(job)) return ['This job file isn’t a valid job (expected an object with fields).']
@@ -120,5 +128,6 @@ export function validateJob(job: unknown): string[] {
     ...checkRules(rules, questions, name),
     ...checkHazards(questions, notApplicable, name),
     ...checkSteps(job.steps, name),
+    ...checkComparisons(job.comparisons, name),
   ]
 }

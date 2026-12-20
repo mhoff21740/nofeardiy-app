@@ -60,6 +60,15 @@ export interface Step {
   caption?: string // only for a detail the picture alone makes easy to miss
 }
 
+// A right way next to a wrong way.
+export interface Comparison {
+  caption: string
+  good: string // path under public/
+  goodAlt: string
+  bad: string
+  badAlt: string
+}
+
 export interface Job {
   id: string
   title: string
@@ -75,6 +84,7 @@ export interface Job {
   commonMistakes: string[]
   goodEnough: string
   steps?: Step[]
+  comparisons?: Comparison[]
 }
 
 export interface StopNote {

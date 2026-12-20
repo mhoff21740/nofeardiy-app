@@ -141,3 +141,21 @@ test('a step caption shows under its step', () => {
   renderVerdict(root, { ...job, steps: [{ text: 'Cut.', caption: 'Stay clear.' }] }, practiceDecision)
   expect(root.querySelector('ol.steps li .caption')?.textContent).toBe('Stay clear.')
 })
+
+describe('comparisons', () => {
+  const comparisons = [{ caption: 'Gap', good: 'compare/a.webp', goodAlt: 'Small gap.', bad: 'compare/b.webp', badAlt: 'Forced in.' }]
+
+  test('shows the good picture then the bad one, each labeled in words', () => {
+    const root = document.createElement('div')
+    renderVerdict(root, { ...job, comparisons }, practiceDecision)
+    const box = root.querySelector('.comparison')!
+    expect(Array.from(box.querySelectorAll('.label')).map((l) => l.textContent)).toEqual(['Good', 'Not this'])
+    expect(Array.from(box.querySelectorAll('img')).map((i) => i.alt)).toEqual(['Small gap.', 'Forced in.'])
+  })
+
+  test('are not shown on a Stop page', () => {
+    const root = document.createElement('div')
+    renderVerdict(root, { ...job, comparisons }, stopDecision)
+    expect(root.querySelector('.comparison')).toBeNull()
+  })
+})
