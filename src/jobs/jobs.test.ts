@@ -22,11 +22,6 @@ describe('job files', () => {
     expect(jobFiles.length).toBeGreaterThan(0)
   })
 
-  test('every step of the patch job has a picture', () => {
-    const patch = jobFiles.map(([, j]) => j).find((j) => j.id === 'drywall-patch-hole')
-    expect(patch?.steps?.filter((s) => s.image).length).toBe(patch?.steps?.length)
-  })
-
   test('includes the patch-a-small-hole job', () => {
     expect(jobFiles.map(([, job]) => job.id)).toContain('drywall-patch-hole')
   })
@@ -55,10 +50,9 @@ describe('job files', () => {
   })
 
   describe.each(jobFiles)('%s', (_file, job) => {
-    test('every step picture it names exists under public/', () => {
-      for (const step of job.steps ?? []) {
-        if (step.image) expect(pictures).toContain(step.image)
-      }
+    test('has steps, and every step has a picture that exists under public/', () => {
+      expect(job.steps?.length).toBeGreaterThan(0)
+      for (const step of job.steps ?? []) expect(pictures).toContain(step.image)
     })
 
     test('passes validation with no problems', () => {
