@@ -50,3 +50,77 @@ The first versions were too faint to read on a phone. Paste into Codex:
 > **`public/steps/drywall-patch-hole/5.webp`** A hand spreads a second coat of compound with a wide taping knife whose blade edge touches the wall at a low angle. The compound is white, clearly lighter than the wall and outlined in ink. The first coat is a smaller square with its own outline, visible inside. The new coat already covers half of it and reaches well past its edge.
 >
 > **`public/steps/drywall-patch-hole/6.webp`** View the wall at an angle. A large, smooth, white sanded patch with a soft thin outline is clearly visible. A hand holds a flashlight nearly flat against the wall beside it, and a wide, clearly outlined beam of light sweeps across the whole patch.
+
+---
+
+# Picture prompts: Cut and fit drywall
+
+Paste this whole section into Codex, with Codex opened in this repo. Generate 9 pictures into `public/steps/drywall-cut-fit/`.
+
+**Same style as `public/steps/drywall-patch-hole/3.webp`:** flat instructional illustration, even dark ink outlines (`#2a2622`), flat fills, wall `#f3ece0`, tape-measure yellow `#f2b705` for tool handles. No gradients, no cast shadows, no words, letters, numbers, logos or watermarks. Hands have five fingers, no faces. Everything important must be clearly outlined so it reads on a small phone screen. 1200x900 WebP under 150 KB. Save straight into this repository at the path given, and change no other file.
+
+**1. `public/steps/drywall-cut-fit/1.webp`**
+One hand holds the end of a yellow tape measure stretched across a rectangular opening in a wall with exposed wooden studs behind it.
+
+**2. `public/steps/drywall-cut-fit/2.webp`**
+A sheet of drywall lying flat on two sawhorses, seen from above and at a slight angle. One hand holds a metal drywall T-square on the sheet, the other draws a straight pencil line along it.
+
+**3. `public/steps/drywall-cut-fit/3.webp`**
+One hand presses the T-square flat on the sheet, well away from its edge line. The other hand draws a yellow utility knife along the edge of the T-square, blade cutting only shallowly. The fingers holding the T-square are clearly not in the blade's path.
+
+**4. `public/steps/drywall-cut-fit/4.webp`**
+Two hands grip the board on either side of the scored line and bend the offcut back and away from the scored face, so the core is snapped open along a straight crease.
+
+**5. `public/steps/drywall-cut-fit/5.webp`**
+The snapped board stands folded at an angle. A hand draws the utility knife along the back paper inside the fold.
+
+**6. `public/steps/drywall-cut-fit/6.webp`**
+A hand runs a drywall rasp along the cut edge of the board. The lower part of a head in a disposable dust mask is at the frame edge, no eyes.
+
+**7. `public/steps/drywall-cut-fit/7.webp`**
+A drywall board with a rectangular outline drawn on it. A hand cuts along the outline with a pointed drywall jab saw with a yellow handle.
+
+**8. `public/steps/drywall-cut-fit/8.webp`**
+Two hands hold the cut piece of drywall up into the wall opening, with a thin even gap visible around its edges.
+
+**9. `public/steps/drywall-cut-fit/9.webp`**
+A hand holds a yellow cordless drill driving a screw into drywall, in line with other screws in a straight vertical row. The screw heads sit just below the surface and the paper is not torn.
+
+When done, list the files you saved and their sizes.
+
+---
+
+# Picture prompts: Replace a light switch
+
+Paste this whole section into Codex, with Codex opened in this repo. Generate 9 pictures into `public/steps/light-switch-replace/`.
+
+**Same style as `public/steps/drywall-patch-hole/3.webp`:** flat instructional illustration, even dark ink outlines (`#2a2622`), flat fills, wall `#f3ece0`, tape-measure yellow `#f2b705` for tool handles. No gradients, no cast shadows, no words, letters, numbers, logos or watermarks. Hands have five fingers, no faces. Everything important must be clearly outlined so it reads on a small phone screen. 1200x900 WebP under 150 KB. Save straight into this repository at the path given, and change no other file.
+
+**1. `public/steps/light-switch-replace/1.webp`**
+A single ordinary toggle wall switch with a plain cover plate on a wall. Nothing else.
+
+**2. `public/steps/light-switch-replace/2.webp`**
+An open home breaker panel. One hand flips one breaker to off. A small strip of blank yellow tape hangs ready in the other hand. No labels or writing anywhere in the panel.
+
+**3. `public/steps/light-switch-replace/3.webp`**
+The cover plate is removed, showing the switch still in its box. A hand holds a yellow pen-style non-contact voltage tester with its tip next to the screws on the side of the switch. The fingers hold only the body of the tester and touch nothing in the box. The tester light is off.
+
+**4. `public/steps/light-switch-replace/4.webp`**
+A hand pulls the switch out of the box by the metal mounting strap only, fingers clear of the screws. Three wires are visible: two insulated wires (one black, one white) each on its own brass screw on the side of the switch, and one bare copper wire on a green screw.
+
+**5. `public/steps/light-switch-replace/5.webp`**
+A hand holds a smartphone photographing the pulled-out switch and its wires. Each of the two insulated wires has a small blank flag of yellow tape. The phone screen shows a simple picture of the switch.
+
+**6. `public/steps/light-switch-replace/6.webp`**
+A hand uses a screwdriver with a yellow handle to loosen one side screw on the switch.
+
+**7. `public/steps/light-switch-replace/7.webp`**
+Extreme close-up of one screw terminal. A bare copper wire end bent into a hook wraps clockwise around the screw, the same direction the screw tightens. The hook's open end follows the turning direction, and the insulation stops just short of the screw. Needle-nose pliers with yellow handles rest beside it.
+
+**8. `public/steps/light-switch-replace/8.webp`**
+Two hands press the wired switch back into the box, with the wires folded neatly behind it and none pinched.
+
+**9. `public/steps/light-switch-replace/9.webp`**
+A hand flips the toggle switch, with its plain cover plate on. A simple lit ceiling light shows in the upper corner.
+
+When done, list the files you saved and their sizes.

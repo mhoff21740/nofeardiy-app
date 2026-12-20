@@ -81,6 +81,17 @@
     { "name": "Sheet of 1/2-inch drywall (4 by 8 ft)", "cost": "$15-$25", "note": "Buy one extra to practice on if the budget allows." }
   ],
   "practiceStep": "Make a cardboard template of the opening first and test that it fits. Then practice the full cut on a scrap piece: line up the straightedge, score through the face paper and slightly into the core, snap the board back, then cut the back paper to finish.",
+  "steps": [
+    { "text": "Measure the opening's width and height in more than one place, because openings are rarely square. Plan your piece about 1/8 inch smaller so it fits without forcing." },
+    { "text": "Lay the sheet flat and well supported, light-colored side up. Mark your measurements, hold the straightedge on the marks and draw a line." },
+    { "text": "Keep your other hand out of the blade's path. Score along the straightedge with a sharp knife, through the paper and lightly into the core." },
+    { "text": "Hold the board firmly on both sides of the line and snap it back with a quick, firm movement." },
+    { "text": "Run the knife through the paper on the back to separate the two pieces." },
+    { "text": "Put on your dust mask and smooth the cut edge with a rasp or sanding block. Keep the edge square." },
+    { "text": "If the piece covers an outlet or switch box, switch off that circuit at the breaker. Measure from the edges of the opening to all four sides of the box, draw it on the board and cut it out with the drywall saw." },
+    { "text": "Hold the piece up to check the fit. If it's tight, trim a little more instead of forcing it." },
+    { "text": "Drive screws into the studs about every 16 inches, at least 3/8 inch in from the edges. Stop when each head sits just below the paper without breaking it." }
+  ],
   "commonMistakes": [
     "Cutting too tight. Leave about 1/8 inch of room at the edges; small gaps get covered by joint compound later, and forcing a tight piece in can crumble the edge.",
     "Measuring once. Measure the opening in more than one place, because openings are rarely perfectly square.",
