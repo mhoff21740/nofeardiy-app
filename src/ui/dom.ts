@@ -10,3 +10,14 @@ export function element<K extends keyof HTMLElementTagNameMap>(
   if (className) el.className = className
   return el
 }
+
+// A lazy-loaded picture from public/. BASE_URL because the live site sits in a subfolder.
+export function picture(path: string, alt: string, className?: string): HTMLImageElement {
+  const image = element('img', undefined, className)
+  image.src = import.meta.env.BASE_URL + path
+  image.alt = alt
+  image.width = 1200
+  image.height = 900
+  image.setAttribute('loading', 'lazy')
+  return image
+}

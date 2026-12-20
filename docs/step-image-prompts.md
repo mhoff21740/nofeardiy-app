@@ -124,3 +124,31 @@ Two hands press the wired switch back into the box, with the wires folded neatly
 A hand flips the toggle switch, with its plain cover plate on. A simple lit ceiling light shows in the upper corner.
 
 When done, list the files you saved and their sizes.
+
+---
+
+# Picture prompts: warning signs for the safety questions
+
+Paste this whole section into Codex, with Codex opened in this repo. Generate 6 pictures into `public/signs/`.
+
+**Same style as `public/steps/drywall-patch-hole/3.webp`:** flat instructional illustration, even dark ink outlines (`#2a2622`), flat fills, wall `#f3ece0`, tape-measure yellow `#f2b705` for tool handles. No gradients, no cast shadows, no words, letters, numbers, logos or watermarks. The problem being shown must be obvious on a small phone screen. 1200x900 WebP under 150 KB. Save straight into this repository at the path given, and change no other file.
+
+**`public/signs/moisture.webp`**
+An interior wall with a brown ringed water stain spreading down from the top, a patch of bubbled, crumbling paint, and clusters of dark mold spots near the floor. No people or tools.
+
+**`public/signs/outlet-near-hole.webp`**
+A ragged palm-sized hole in a wall, very close beside an electrical outlet with its cover plate.
+
+**`public/signs/wires-in-wall.webp`**
+A wall opening with bare wooden studs. An electrical cable runs through the studs into a metal switch box. A hand shines a yellow flashlight on the cable.
+
+**`public/signs/pipes-in-wall.webp`**
+A wall opening with bare wooden studs. A copper water pipe runs vertically and a black steel gas pipe runs horizontally through the studs. A hand shines a yellow flashlight on them.
+
+**`public/signs/scorched-switch.webp`**
+A toggle switch with its cover plate, with brown and black scorch marks around it on the plate and wall, one corner of the plate melted and warped, and a thin wisp of smoke. No hands touching it.
+
+**`public/signs/wet-box.webp`**
+An open electrical switch box in a wall with the cover removed, orange rust on the metal box, water droplets, a water stain on the wall around it, and a few dark mold spots. No hands.
+
+When done, list the files you saved and their sizes.

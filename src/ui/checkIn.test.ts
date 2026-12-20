@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { expect, test, vi } from 'vitest'
 import { jobs } from '../jobs'
-import type { Answer } from '../types'
+import type { Answer, SafetyQuestion } from '../types'
 import { renderCheckIn } from './checkIn'
 
 const job = jobs.find((j) => j.id === 'drywall-cut-fit')!
@@ -85,4 +85,16 @@ test('a tape-measure ruler shows one tick per question and fills up to the curre
   expect(ruler?.querySelectorAll('.tick')).toHaveLength(job.questions.length)
   expect(ruler?.querySelectorAll('.tick.done')).toHaveLength(2)
   expect(root.textContent).toContain(`Question 2 of ${job.questions.length}`)
+})
+
+test('a safety question with a picture shows it with the examples-only line', () => {
+  const root = document.createElement('div')
+  const [first, ...rest] = job.questions
+  renderCheckIn(root, { ...job, questions: [{ ...(first as SafetyQuestion), image: 'signs/a.webp', alt: 'A stain.' }, ...rest] }, vi.fn())
+  expect(root.querySelector('img.sign')?.getAttribute('src')).toBe(`${import.meta.env.BASE_URL}signs/a.webp`)
+  expect(root.querySelector('img.sign')?.getAttribute('alt')).toBe('A stain.')
+  expect(root.querySelector('.caption')?.textContent).toBe('These are only examples. If you’re not sure, pick Not sure.')
+  press(root, 'No')
+  expect(root.querySelector('img.sign')).toBeNull()
+  expect(root.querySelector('.caption')).toBeNull()
 })

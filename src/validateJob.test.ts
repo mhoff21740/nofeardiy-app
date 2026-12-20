@@ -161,3 +161,9 @@ describe('validateJob steps', () => {
     expect(problemsFor((job) => (job.steps = 'Clean it.'))).toContain("'steps' must be a list")
   })
 })
+
+describe('validateJob question pictures', () => {
+  test('names a question picture with no description', () => {
+    expect(problemsFor((job) => (job.questions[0].image = 'signs/a.webp'))).toContain("question 'wires' has a picture but no 'alt'")
+  })
+})

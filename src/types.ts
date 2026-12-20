@@ -20,6 +20,8 @@ export interface SafetyQuestion {
   why: string
   hazard: Hazard
   stopGuidance: string
+  image?: string // what to look for; path under public/
+  alt?: string
 }
 
 // Readiness questions are yes/no and nudge the verdict, but never stop it.
@@ -55,6 +57,7 @@ export interface Step {
   text: string
   image?: string // path under public/, like "steps/drywall-patch-hole/1.webp"
   alt?: string
+  caption?: string // only for a detail the picture alone makes easy to miss
 }
 
 export interface Job {

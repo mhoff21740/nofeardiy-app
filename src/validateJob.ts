@@ -46,6 +46,9 @@ function checkQuestions(questions: Obj[], name: string): string[] {
     if (seen.has(question.id)) problems.push(`${name}: two questions share the id '${question.id}'.`)
     seen.add(question.id)
     if (question.kind !== 'safety') continue
+    if (question.image !== undefined && !hasText(question.alt)) {
+      problems.push(`${name}: question '${question.id}' has a picture but no 'alt' description of it.`)
+    }
     if (!(HAZARDS as readonly string[]).includes(question.hazard as string)) {
       problems.push(`${name}: question '${question.id}' has an unknown hazard '${question.hazard}'.`)
     }

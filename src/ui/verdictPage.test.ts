@@ -135,3 +135,9 @@ describe('numbered steps', () => {
     expect(root.querySelector('ol.steps')).toBeNull()
   })
 })
+
+test('a step caption shows under its step', () => {
+  const root = document.createElement('div')
+  renderVerdict(root, { ...job, steps: [{ text: 'Cut.', caption: 'Stay clear.' }] }, practiceDecision)
+  expect(root.querySelector('ol.steps li .caption')?.textContent).toBe('Stay clear.')
+})

@@ -1,6 +1,6 @@
 import type { Decision, Job, Step } from '../types'
 import { verdictLabel } from '../verdict'
-import { element } from './dom'
+import { element, picture } from './dom'
 import { icon } from './icons'
 
 const DISCLAIMER =
@@ -48,16 +48,8 @@ function stepList(steps: Step[]): HTMLElement {
   const list = element('ol', undefined, 'steps')
   for (const step of steps) {
     const item = element('li', step.text)
-    if (step.image) {
-      const image = element('img')
-      // BASE_URL because the live site sits in a subfolder, not at the domain root.
-      image.src = import.meta.env.BASE_URL + step.image
-      image.alt = step.alt ?? ''
-      image.width = 1200
-      image.height = 900
-      image.setAttribute('loading', 'lazy')
-      item.append(image)
-    }
+    if (step.image) item.append(picture(step.image, step.alt ?? ''))
+    if (step.caption) item.append(element('p', step.caption, 'caption'))
     list.append(item)
   }
   return list

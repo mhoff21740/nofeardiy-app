@@ -1,5 +1,5 @@
 import type { Answer, Job } from '../types'
-import { element } from './dom'
+import { element, picture } from './dom'
 
 const LABELS: Record<Answer, string> = { yes: 'Yes', no: 'No', 'not-sure': 'Not sure' }
 const SAFETY_CHOICES: Answer[] = ['yes', 'no', 'not-sure']
@@ -63,6 +63,12 @@ export function renderCheckIn(
       element('p', `Question ${index + 1} of ${job.questions.length}`, 'progress'),
       element('h1', question.text),
       element('p', question.why, 'why'),
+      ...(question.kind === 'safety' && question.image
+        ? [
+            picture(question.image, question.alt ?? '', 'sign'),
+            element('p', 'These are only examples. If you’re not sure, pick Not sure.', 'caption'),
+          ]
+        : []),
       buttons,
       backControl(),
     )
