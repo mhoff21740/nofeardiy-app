@@ -108,6 +108,13 @@
       "goodAlt": "A wire hooked clockwise around a screw, coming in from the lower left.",
       "bad": "compare/light-switch-replace-hook-bad.webp",
       "badAlt": "A wire hooked counterclockwise around a screw, coming in from the lower right."
+    },
+    {
+      "caption": "Wires behind the switch",
+      "good": "compare/light-switch-replace-fold-good.webp",
+      "goodAlt": "Side view of the box with each wire folded in loose zigzags behind the switch.",
+      "bad": "compare/light-switch-replace-fold-bad.webp",
+      "badAlt": "Side view of the box with a wire bunched in a tight tangle and its insulation split."
     }
   ],
   "commonMistakes": [
