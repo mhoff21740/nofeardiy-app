@@ -13,7 +13,7 @@ const pictures = Object.keys(import.meta.glob('../../public/{steps,signs,compare
   path.replace('../../public/', ''),
 )
 
-// Words first: these jobs get pictures after the text has been tried. Don't merge them to main until then.
+// Words first: these jobs went live without pictures, to be added after the text has been tried.
 const NOT_PICTURED = ['hang-drywall']
 
 // Answers where every safety question is "no" and every readiness question is "no".
