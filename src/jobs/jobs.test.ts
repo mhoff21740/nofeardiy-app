@@ -13,9 +13,6 @@ const pictures = Object.keys(import.meta.glob('../../public/{steps,signs,compare
   path.replace('../../public/', ''),
 )
 
-// Words first: these jobs went live without pictures, to be added after the text has been tried.
-const NOT_PICTURED = ['hang-drywall']
-
 // Answers where every safety question is "no" and every readiness question is "no".
 function calmAnswers(job: Job): Record<string, Answer> {
   return Object.fromEntries(job.questions.map((q) => [q.id, 'no' as Answer]))
@@ -54,12 +51,12 @@ describe('job files', () => {
   })
 
   describe.each(jobFiles)('%s', (_file, job) => {
-    test.skipIf(NOT_PICTURED.includes(job.id))('has steps, and every step has a picture that exists under public/', () => {
+    test('has steps, and every step has a picture that exists under public/', () => {
       expect(job.steps?.length).toBeGreaterThan(0)
       for (const step of job.steps ?? []) expect(pictures).toContain(step.image)
     })
 
-    test.skipIf(NOT_PICTURED.includes(job.id))('every tool has a picture that exists under public/', () => {
+    test('every tool has a picture that exists under public/', () => {
       for (const tool of job.tools) expect(pictures, tool.name).toContain(tool.image)
     })
 

@@ -140,3 +140,10 @@ Overwrite these files in `public/steps/hang-drywall/`. Wood wall. "Rules for eve
 3. `floor-gap.webp`: Extreme close-up, side view, of the spot where the wall meets the floor. A thick white drywall sheet with bold ink outlines stands against the front of a light-brown stud. The stud rests on the gray floor. The sheet stops short of the floor, and the empty space under it is filled with solid tape-measure yellow so it stands out. The gap is in the middle of the picture and large enough to see at a glance.
 4. `bottom-row.webp`: Same view as the current picture: a drywall sheet resting on two thin wood spacers on the floor, its top edge touching the sheet above. All screws sit in two perfectly straight upright columns, evenly spaced, one at the left end of the sheet and one farther right. The yellow drill is driving the next screw in the right column, exactly in line with the others.
 5. `wood-screws.webp`: Side view, cut through the wall, in three flat layers from right to left: the off-white drywall sheet, the light-brown wood stud, then tan insulation. A yellow drill on the right points straight left. Its coarse-threaded screw goes through the drywall and well into the stud, with the head just below the drywall's face. Above and below it, two more finished screws sit in the same upright line, evenly spaced.
+
+## Redo 2: two pictures from batches 5 and 6
+
+Overwrite these files. "Rules for every batch" still apply.
+
+1. `public/steps/hang-drywall/metal-test-screw.webp` (1200x900): Seen from directly above, cut through one bare C-shaped steel stud with its open side facing left. The narrow front face of the stud is at the bottom of the picture. A yellow drill below it points straight up and drives a fine-threaded screw through the middle of that front face. The screw's tip sticks out inside the C. No drywall.
+2. `public/tools/self-drilling-screws.webp` (600x600, under 40 KB): Match `public/tools/fine-screws.webp`: three black drywall screws with the same flared, flat-topped heads and close threads, but each tip is shaped like a small drill bit instead of a sharp point. No hexagon heads, no washers.
