@@ -48,7 +48,7 @@
       "id": "pipes",
       "kind": "safety",
       "hazard": "plumbing",
-      "text": "Is there a water or drain pipe in this wall that drips, sweats, is unfinished, or has never been checked for leaks?",
+      "text": "Is there a water or drain pipe in this wall that drips, sweats or shows rust or water marks, or new pipe work that hasn't been checked for leaks?",
       "why": "A slow leak behind new drywall rots the wall before you see it.",
       "stopGuidance": "Don't cover it. Have the leak or pipe work finished and checked first, then let everything dry."
     },
@@ -56,7 +56,7 @@
       "id": "gas",
       "kind": "safety",
       "hazard": "gas",
-      "text": "Is there a gas line in this wall that you aren't sure has been tested and protected?",
+      "text": "Is there new or changed gas pipe in this wall that hasn't been tested, or a gas line that is damaged, rusty or loose?",
       "why": "A screw through a gas line can leak gas into the wall.",
       "stopGuidance": "Don't cover it. Have a licensed plumber or gas fitter check it. If you smell gas at any time, leave and call your gas company from outside."
     },
@@ -72,7 +72,7 @@
       "id": "vermiculite",
       "kind": "safety",
       "hazard": "asbestos-lead",
-      "text": "Is the insulation loose, pebble-like pieces (gray-brown or silver-gold), or is any of it anywhere in this wall?",
+      "text": "Is there any loose, pebble-like insulation (gray-brown or silver-gold) anywhere in this wall?",
       "why": "That is vermiculite. The EPA says to assume it contains asbestos.",
       "stopGuidance": "Don't touch, sweep or vacuum it. Keep people out and hire a licensed asbestos contractor."
     },
@@ -104,11 +104,11 @@
   "defaultReason": "The wall passed every safety check and you've done this before.",
   "steps": [
     { "text": "Know the words. A sheet is one board, usually 4 feet by 8 feet. A stud is an upright in the wall that you screw into. 'On center' means measured from the middle of one upright to the middle of the next. Plumb means straight up and down. Level means flat side to side." },
+    { "text": "Turn off the breakers for every circuit in this wall. Check each box with a non-contact voltage tester, after testing the tester on something you know is live." },
     { "text": "Check the insulation before you cover it. It should fill each space from top to bottom, be snug around boxes and pipes, and not be squashed or torn. Fill any bare spots with the same kind of insulation. Ask your building department whether someone must inspect the wall before it's closed." },
     { "text": "If the insulation has a paper or plastic face, or a sheet of plastic over it, leave it as installed. Don't add a second layer of plastic. Two layers can trap water.", "only": ["wood", "metal"] },
     { "text": "Furring strips are thin boards fixed flat against a wall, often concrete or block. Push and pull on each strip. It should not move at all. Fix loose ones with fasteners made for your wall (masonry screws for concrete or block), no more than 24 inches apart.", "only": ["furring"] },
     { "text": "Check what is behind the strips again. On concrete or block, look closely at the bottom of the wall after rain. If water could get through, stop: that has to be fixed first. Don't add plastic over the insulation unless your building department tells you to.", "only": ["furring"] },
-    { "text": "Turn off the breakers for every circuit in this wall. Check each box with a non-contact voltage tester, after testing the tester on something you know is live." },
     { "text": "Photograph the whole open wall with a tape measure held across it, from the floor, the middle and each corner. These photos show where wires and pipes are for years to come." },
     { "text": "Protect wires and pipes near the face. Anywhere a cable or pipe is less than 1-1/4 inches from the front edge of an upright, screw or tap a steel protection plate (at least 1/16 inch thick) over that spot so a screw can't reach it.", "only": ["wood", "furring"] },
     { "text": "Where a cable passes through a metal stud, the hole should have a plastic insert (a bushing or grommet) so the steel can't cut the cable. Fit any that are missing with the power off. If a cable is already nicked, call an electrician. Also cover any spot where a wire runs less than 1-1/4 inches from the stud face with a steel plate.", "only": ["metal"] },
