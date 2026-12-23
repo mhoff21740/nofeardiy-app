@@ -151,6 +151,22 @@ describe('insulate-wall', () => {
     expect(stepText(id)).toMatch(/never add plastic/i)
   })
 
+  test.each(['wood', 'furring', 'metal'])('%s keeps its safety warnings, in a safe order', (id) => {
+    const text = stepText(id)
+    for (const phrase of ['brick, block or metal', 'licensed gas fitter', 'IC rated', "don't trust it", 'shower or tub walls']) {
+      expect(text).toContain(phrase)
+    }
+    // Wiring and pipes are inspected before insulation hides them.
+    expect(text.indexOf('before insulation goes in')).toBeGreaterThan(-1)
+    expect(text.indexOf('before insulation goes in')).toBeLessThan(text.indexOf('Measure every'))
+  })
+
+  test('old knob-and-tube wiring stops the job', () => {
+    const wiring = job.questions.find((q) => q.id === 'wiring')!
+    expect(wiring.text).toContain('china knobs')
+    expect(wiring.kind === 'safety' && wiring.stopGuidance).toContain('knob-and-tube')
+  })
+
   test('only metal asks for full-width batts', () => {
     expect(stepText('metal')).toContain('16 or 24 inches wide')
     expect(stepText('wood')).not.toContain('16 or 24 inches wide')
