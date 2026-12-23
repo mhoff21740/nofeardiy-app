@@ -13,6 +13,9 @@ const pictures = Object.keys(import.meta.glob('../../public/{steps,signs,compare
   path.replace('../../public/', ''),
 )
 
+// Words come first for a new guide. Remove a job from here once its pictures are in.
+const NOT_PICTURED = ['insulate-wall']
+
 // Answers where every safety question is "no" and every readiness question is "no".
 function calmAnswers(job: Job): Record<string, Answer> {
   return Object.fromEntries(job.questions.map((q) => [q.id, 'no' as Answer]))
@@ -51,13 +54,15 @@ describe('job files', () => {
   })
 
   describe.each(jobFiles)('%s', (_file, job) => {
+    const isNeeded = (item: { image?: string }) => item.image !== undefined || !NOT_PICTURED.includes(job.id)
+
     test('has steps, and every step has a picture that exists under public/', () => {
       expect(job.steps?.length).toBeGreaterThan(0)
-      for (const step of job.steps ?? []) expect(pictures).toContain(step.image)
+      for (const step of (job.steps ?? []).filter(isNeeded)) expect(pictures).toContain(step.image)
     })
 
     test('every tool has a picture that exists under public/', () => {
-      for (const tool of job.tools) expect(pictures, tool.name).toContain(tool.image)
+      for (const tool of job.tools.filter(isNeeded)) expect(pictures, tool.name).toContain(tool.image)
     })
 
     test('its next job exists and has the same versions', () => {
@@ -120,4 +125,42 @@ test.each(['wood', 'furring', 'metal'])('hang drywall (%s) states the code figur
   expect(screws).toContain('any gap is more than 16 inches, no more than 12 inches')
   expect(text).toContain('1/4-inch gap')
   expect(text).not.toContain('thin scraps')
+})
+
+describe('insulate-wall', () => {
+  const job = jobFiles.map(([, j]) => j).find((j) => j.id === 'insulate-wall')!
+  const stepText = (id: string) => forVariant(job, id)!.steps!.map((s) => s.text).join(' ')
+
+  test.each(['wood', 'furring', 'metal'])('the %s version leads to the same hang-drywall version', (id) => {
+    const version = forVariant(job, id)!
+    expect(version.steps!.length).toBeGreaterThan(0)
+    expect(version.tools.length).toBeGreaterThan(0)
+    expect(version.next!.job).toBe(`hang-drywall/${id}`)
+    for (const tool of version.tools) expect(tool.cost, tool.name).toMatch(/\$\d/)
+  })
+
+  test('a first-timer practices first, and someone experienced can try it', () => {
+    expect(decide(job, calmAnswers(job)).verdict).toBe('practice-first')
+    expect(decide(job, { ...calmAnswers(job), 'insulated-before': 'yes' }).verdict).toBe('try-it')
+  })
+
+  // Figures and warnings come from the makers and code pages in the job's sources.
+  test.each(['wood', 'metal'])('%s says how to size batts and which way the paper faces', (id) => {
+    expect(stepText(id)).toContain('1/2 inch bigger')
+    expect(stepText(id)).toContain('toward the room')
+    expect(stepText(id)).toMatch(/never add plastic/i)
+  })
+
+  test('only metal asks for full-width batts', () => {
+    expect(stepText('metal')).toContain('16 or 24 inches wide')
+    expect(stepText('wood')).not.toContain('16 or 24 inches wide')
+  })
+
+  test('furring covers its foam, stops for the wrong strips and never mentions batts', () => {
+    const text = stepText('furring')
+    for (const phrase of ['at least 1/2 inch thick', '6 to 12 inches apart', 'side to side', 'no added vapor retarder']) {
+      expect(text).toContain(phrase)
+    }
+    expect(text).not.toMatch(/\bbatts?\b/i)
+  })
 })

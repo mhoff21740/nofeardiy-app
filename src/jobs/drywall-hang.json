@@ -17,7 +17,7 @@
   "variants": [
     {
       "id": "wood",
-      "label": "Wood studs (2x4)",
+      "label": "Wood studs (2x4 or 2x6)",
       "commonMistakes": [
         "Forcing a sheet over a twisted or bowed stud instead of fixing the stud first. The screws pull through or the wall ends up wavy."
       ]

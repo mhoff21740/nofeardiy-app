@@ -1,0 +1,194 @@
+{
+  "id": "insulate-wall",
+  "title": "Insulate a wall",
+  "summary": "Fill an open, empty wall with insulation, from measuring to the last check. Walls only, and it stops before the drywall.",
+  "sources": [
+    "Owens Corning, fiberglass batt installation instructions, 10024604 (fit, splitting around wires, electrical boxes, 1/2-inch rule, metal studs, 3-inch clearance, safety gear): https://www.owenscorning.com/dms/10024604",
+    "Owens Corning, Fiberglas batts and rolls, 10021569 (batt widths and thicknesses, paper facing can't be left exposed): https://www.owenscorning.com/dms/10021569",
+    "Owens Corning, foam board on an inside masonry wall, 10026629 (dry wall first, adhesive lines, cutting). It puts the foam behind the framing, not between strips: https://www.owenscorning.com/dms/10026629",
+    "PNNL Building America Solution Center, insulated basements (foam must be covered, sealing): https://basc.pnnl.gov/resource-guides/air-sealed-insulated-basements",
+    "PNNL Building America Solution Center, code brief on existing outside walls (opened spaces are filled with insulation; it uses 2015 section numbers): https://basc.pnnl.gov/code-compliance/sealing-and-insulating-existing-exterior-walls-code-compliance-brief",
+    "U.S. Department of Energy job aid 12-3, Insulate Basement Walls (water first, at least 1/2-inch gypsum board over foam, termite inspection gap): https://www.energy.gov/sites/default/files/2024-07/12-3_insulate-basement-walls-conditioned-space.pdf",
+    "2021 International Residential Code, chapter 11, as published for Maryland (opened walls). Read as a summary, not word for word: https://up.codes/viewer/maryland/irc-2021/chapter/11/re-energy-efficiency",
+    "Rockwool, Comfortbatt data sheet (widths and thicknesses for wood and steel studs): https://www.rockwool.com/siteassets/o2-rockwool/documentation/technical-data-sheets/residential/comfortbatt-exterior-wood-and-steel-stud-thermal-batt-insulation-techdata-us.pdf",
+    "Knauf, EcoBatt installation (which way the paper faces, paper burns and must be covered, taping tears): https://www.knaufnorthamerica.com/en-us/batts-insulation/ecobatt/install",
+    "Insulation Institute, vapor retarders (zones, walls below ground). It quotes the 2024 code: https://insulationinstitute.org/im-a-building-or-facility-professional/residential/installation-guidance-2/moisture-management/vapor-retarders/",
+    "Insulation Institute, installation preparation (cut 1/2 inch longer and wider): https://insulationinstitute.org/im-a-building-or-facility-professional/commercial/installation-guidance/installation-preparation/",
+    "2021 International Residential Code, chapter 7, as published for Maryland (screw spacing and length, framing, edge support, vapor retarders): https://up.codes/viewer/maryland/irc-2021/chapter/7/wall-covering",
+    "Maryland Department of Labor, building code notices (which code edition applies): https://labor.maryland.gov/labor/build/buildnews.shtml",
+    "IAEI Magazine, NEC 300.4 Protection Against Physical Damage (steel plates, bushings in metal framing): https://iaeimagazine.org/electrical-safety/nec-300-4-protection-against-physical-damage-why-this-overlooked-rule-still-matters-after-30-years/",
+    "U.S. EPA, Protect Your Family from Asbestos-Contaminated Vermiculite Insulation: https://www.epa.gov/asbestos/protect-your-family-asbestos-contaminated-vermiculite-insulation",
+    "U.S. EPA, A Brief Guide to Mold, Moisture and Your Home (when mold needs a professional): https://www.epa.gov/sites/default/files/2016-10/documents/moldguide12.pdf"
+  ],
+  "variants": [
+    {
+      "id": "wood",
+      "label": "Wood studs (2x4 or 2x6)",
+      "commonMistakes": [
+        "Folding over a batt that is too long. The fold leaves an empty pocket behind it."
+      ]
+    },
+    {
+      "id": "furring",
+      "label": "Furring strips",
+      "commonMistakes": [
+        "Leaving foam uncovered. It burns, so drywall has to cover all of it."
+      ]
+    },
+    {
+      "id": "metal",
+      "label": "Metal studs",
+      "commonMistakes": [
+        "Buying batts made for wood studs. They are too narrow and leave the hollow side of the stud empty."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wiring",
+      "kind": "safety",
+      "hazard": "electrical",
+      "text": "In the open wall, is any wiring damaged, cut, melted, missing its covering, loose, outside a box where it's joined, or rubbing on a sharp metal edge? Or is there wiring you aren't sure about?",
+      "why": "Once the wall is closed you can't see a fault, and it can start a fire inside it.",
+      "stopGuidance": "Don't cover it. Have an electrician look. Many places also require an inspection of new wiring before the wall is closed, so ask your local building department.",
+      "image": "signs/damaged-wiring.webp",
+      "alt": "A cable in an open wall with its covering melted, copper showing and a scorch mark on the stud."
+    },
+    {
+      "id": "pipes",
+      "kind": "safety",
+      "hazard": "plumbing",
+      "text": "Is there a water or drain pipe in this wall that drips, sweats or shows rust or water marks, or new pipe work that hasn't been checked for leaks?",
+      "why": "A slow leak behind a closed wall rots it before you see it.",
+      "stopGuidance": "Don't cover it. Have the leak or pipe work finished and checked first, then let everything dry.",
+      "image": "signs/leaking-pipe.webp",
+      "alt": "A copper pipe dripping from a stained joint, with a wet patch on the stud below."
+    },
+    {
+      "id": "gas",
+      "kind": "safety",
+      "hazard": "gas",
+      "text": "Is there new or changed gas pipe in this wall that hasn't been tested, or a gas line that is damaged, rusty or loose?",
+      "why": "A damaged gas line inside a closed wall can leak without anyone seeing it.",
+      "stopGuidance": "Don't cover it. Have a licensed plumber or gas fitter check it. If you smell gas at any time, leave and call your gas company from outside.",
+      "image": "signs/gas-pipe.webp",
+      "alt": "A rusty gas pipe with a valve, hanging loose from a broken strap."
+    },
+    {
+      "id": "damp",
+      "kind": "safety",
+      "hazard": "moisture-mold",
+      "text": "Is anything wet or moldy: the framing, or a concrete or block wall behind it? Look for stains, white chalky crust, rust or a musty smell.",
+      "why": "Closing up a damp wall traps the water. Mold and rot then grow where you can't see them.",
+      "stopGuidance": "Find and fix where the water comes from, and let everything dry, before you cover it. If mold covers more than about a 3 by 3 foot area, call a professional.",
+      "image": "signs/damp-framing.webp",
+      "alt": "Dark water stains and black mold spots at the bottom of two studs and the insulation between them."
+    },
+    {
+      "id": "vermiculite",
+      "kind": "safety",
+      "hazard": "asbestos-lead",
+      "text": "Is there any loose, pebble-like insulation (gray-brown or silver-gold) anywhere in this wall?",
+      "why": "That is vermiculite. The EPA says to assume it contains asbestos.",
+      "stopGuidance": "Don't touch, sweep or vacuum it. Keep people out and hire a licensed asbestos contractor.",
+      "image": "signs/vermiculite.webp",
+      "alt": "Loose gray-brown and gold pebble-like insulation between two studs, spilling onto the floor."
+    },
+    {
+      "id": "framing",
+      "kind": "safety",
+      "hazard": "structural",
+      "text": "Is any part of the framing rotted, cracked, crushed, cut through, rusted through or loose from the floor or ceiling?",
+      "why": "Covering damage hides it but doesn't fix it, and the wall may be holding up the house.",
+      "stopGuidance": "Don't cover it. Have a carpenter or contractor repair the framing first.",
+      "image": "signs/damaged-stud.webp",
+      "alt": "One stud rotted at the bottom, and another with a deep crack and a piece cut out of it."
+    },
+    {
+      "id": "insulated-before",
+      "kind": "readiness",
+      "text": "Have you insulated a wall before?",
+      "why": "Cutting to size and fitting without gaps are both easier after one practice piece."
+    }
+  ],
+  "notApplicable": [],
+  "rules": [
+    {
+      "questionId": "insulated-before",
+      "answer": "no",
+      "verdict": "practice-first",
+      "reason": "Your first piece is the one you're most likely to cut too small or squash. One practice piece fixes that."
+    }
+  ],
+  "defaultVerdict": "try-it",
+  "defaultReason": "The wall passed every safety check and you've done this before.",
+  "next": {
+    "job": "hang-drywall",
+    "label": "Next: Hang drywall"
+  },
+  "steps": [
+    { "text": "Know the words. A stud is an upright in the wall. A space is the gap between two uprights. A batt is a soft, pre-cut blanket of fiberglass or mineral wool that fills a space. Facing is the paper some batts have on one side. R-value says how well insulation slows heat: higher slows it more.", "only": ["wood", "metal"] },
+    { "text": "Know the words. A strip is a flat piece of wood fixed to the concrete or block wall. A gap is the bare wall between two strips. Foam board is a stiff sheet of insulation. R-value says how well insulation slows heat: higher slows it more.", "only": ["furring"] },
+    { "text": "Check that this guide fits your wall. It fills the gaps between wood strips that already run up and down on a sound, dry wall. Owens Corning's instructions do it differently: a full layer of foam goes against the wall, behind the framing. If you have no strips yet, if yours run side to side, or if you're willing to take them down, stop and ask your building department or the foam maker about that method first.", "only": ["furring"] },
+    { "text": "Call your building department before you buy anything. Ask three things: do I need a permit or an inspection, what R-value do I need, and do I need a vapor retarder (a layer that slows moisture)? For an existing wall you've opened, the code generally asks you to fill the spaces, but your office has the final word. Don't buy or cover anything until you have the answers.", "only": ["wood", "metal"] },
+    { "text": "Call your building department before you buy anything. Ask four things: do I need a permit or an inspection, what R-value do I need, do you accept foam board fitted between strips, and should I leave a gap for termite inspections? Thin foam may not reach the R-value they want. Don't buy or cover anything until you have the answers.", "only": ["furring"] },
+    { "text": "Put on safety glasses, gloves, a dust mask and a loose, long-sleeved shirt. Insulation fibers and foam dust irritate skin, eyes and lungs. Use a sturdy step stool, never a chair or bucket." },
+    { "text": "Wear cut-resistant gloves. The edges and holes of metal studs can be as sharp as a knife.", "only": ["metal"] },
+    { "text": "Turn off the breakers for every circuit in this wall and tape them off. Have a battery work light ready. Test your non-contact voltage tester on something you know is live." },
+    { "text": "Hold the tester at every box and along every cable. It must stay silent and dark. Then test it on the live item again to be sure it still works. If it signals anywhere in the wall, stop and call an electrician. It can't read through metal conduit or metal-covered cable, so if you have either, have an electrician confirm the power is off." },
+    { "text": "Look for damp at the bottom of the wall, in the corners and around windows. On concrete or block, look again after rain. Insulation doesn't stop water, it hides it. If you find any damp, stop, fix the cause and let the wall dry." },
+    { "text": "Clear the wall. Take out dust, wood scraps and old nails so the insulation can sit flat. Wiring and pipe work has to be finished first. If it isn't, wait." },
+    { "text": "Seal the air leaks. Insulation slows heat but doesn't stop a draft. Run caulk along gaps in the outside boards or sheets you can see at the back of the wall, and around each cable or pipe where it goes through. If a hole is wider than the caulk's label allows, or is around a chimney or flue (a pipe that carries hot exhaust), stop and ask your building department what to use.", "only": ["wood", "metal"] },
+    { "text": "Seal the air leaks. Insulation slows heat but doesn't stop a draft. Run caulk along small cracks in the concrete or block, and around each cable or pipe where it goes through. If a hole is wider than the caulk's label allows, or is around a chimney or flue (a pipe that carries hot exhaust), stop and ask your building department what to use.", "only": ["furring"] },
+    { "text": "Look for anything that gets hot. Keep insulation at least 3 inches from light fixtures and similar electrical devices, unless they're labeled for contact with insulation. Never put it in the space around a metal chimney or flue. Unsure about a light or device? Ask an electrician. Unsure about a chimney or flue? Ask your building department." },
+    { "text": "Choose the thickness. Measure how deep a stud is from front to back. A 2x4 stud is 3-1/2 inches deep and a 2x6 is 5-1/2 inches, so buy batts of that thickness. Never squash a thicker batt in: squashed insulation works less well. If your studs are another depth, ask the store for batts to match.", "only": ["wood"] },
+    { "text": "Choose the size. Measure how deep a stud is from front to back, and buy batts of that thickness. Then buy batts made for metal framing. They are a full 16 or 24 inches wide, because one side of each stud is hollow and the batt has to fill it. Batts made for wood studs are about an inch narrower and leave a gap. If the store only has those, order the metal size.", "only": ["metal"] },
+    { "text": "Choose the facing before you buy. For an outside wall above ground, buy paper-faced batts. For an inside wall, a wall below ground, or a wall that already has plastic in it, ask your building department whether to buy plain ones. The paper is a vapor retarder, and a wall gets one, never two.", "only": ["wood", "metal"] },
+    { "text": "Know the moisture rule for outside walls. Maryland builds to the 2021 International Residential Code. In most of the state (climate zone 4), kraft-faced insulation or ordinary latex paint on the finished drywall can meet it, and plastic sheeting is not allowed. Garrett County (zone 5) has different rules. Never add plastic. If plastic is already there, or you're unsure, ask your building department before covering the wall.", "only": ["wood", "metal"] },
+    { "text": "Choose the foam. Measure how far a strip stands out from the wall. Buy foam board no thicker than that, so it never sticks out past the strips. If a piece does stick out, use thinner foam. The wall gets no plastic sheet and no added vapor retarder.", "only": ["furring"] },
+    { "text": "Measure every space, one at a time. They are rarely all the same. Measure the width at the top, middle and bottom, and the height on both sides. Write each one down, and number the spaces on the floor with tape. Then buy enough batts for all of them, plus one spare. Buy the drywall now too: the paper on the batts burns, so it has to be covered.", "only": ["wood", "metal"] },
+    { "text": "Measure every gap, one at a time. They are rarely all the same. Measure the width at the top, middle and bottom, and the height on both sides. Write each one down, and number the gaps on the floor with tape. Then buy enough foam for all of them, plus one spare board. Buy the drywall now too: foam burns, so it has to be covered.", "only": ["furring"] },
+    { "text": "Leave the batts in their package until the drywall is in the house and you're ready to start. They're packed tight and spring up as soon as you open them.", "only": ["wood", "metal"] },
+    { "text": "Work out the cutting size. A batt that already fits the width needs no cutting there. Where the height or the width isn't a standard batt size, cut that side 1/2 inch bigger than the space so it holds itself in. For example, a space 13 inches wide and 92-1/2 inches tall needs a batt 13-1/2 inches wide and 93 inches long.", "only": ["wood", "metal"] },
+    { "text": "Cut the batt on a scrap board, never against the wall. Lay it paper side down if it has paper. Press a straight board down hard along your line and draw the knife along it. Use a utility knife for fiberglass and a long serrated knife for mineral wool. If a piece comes out too small, save it for a smaller space. Never stretch it.", "only": ["wood", "metal"] },
+    { "text": "Cut the foam to the size you measured, with nothing extra, because foam doesn't squeeze. For example, a gap 13-1/2 inches wide and 94 inches tall needs a piece 13-1/2 by 94 inches. Hold a straightedge on the line, score it with a utility knife, then snap it. Try the piece in the gap before you glue anything. If it's tight, shave the edge. Never force it, and never let it push a strip.", "only": ["furring"] },
+    { "text": "Where a cable or water pipe crosses a space, split the batt. Before you put it in, pull it apart through its thickness so one half goes behind the cable and the other half in front. Never squash a whole batt over a cable. If the front bulges, take it out and split it a little further.", "only": ["wood", "metal"] },
+    { "text": "Where there's an electrical box, cut the batt to fit around it. With the power still off, measure where the box sits, take the batt away from the wall and cut the shape out there. Never cut against a cable. Tuck the piece you cut out behind the box. If the hole came out too big, fill the space with a scrap of the same batt.", "only": ["wood", "metal"] },
+    { "text": "Put the batt in. Hold it by both edges with any paper toward the room. Start tight against the top of the space and work down. Push only until it's fully in, not squashed. Then run your hand down each edge so it reaches the back corners. If there's a gap at the top, slide the batt up. If there's extra at the bottom, trim it so the batt is 1/2 inch longer than the space. Never fold it over.", "only": ["wood"] },
+    { "text": "Put the batt in. Hold it by both edges with any paper toward the room. Push one edge into the hollow side of the stud, then press the other edge against the next stud. Start tight against the top and work down. Push only until it's fully in, not squashed. Then run your hand down each edge so it reaches the back corners. If there's a gap at the top, slide the batt up. If there's extra at the bottom, trim it so the batt is 1/2 inch longer than the space. Never fold it over.", "only": ["metal"] },
+    { "text": "If a paper-faced batt won't stay up, staple its paper tabs flat to the studs, using only enough staples to hold it.", "only": ["wood"] },
+    { "text": "If the paper tears, cover the tear with facing repair tape.", "only": ["wood", "metal"] },
+    { "text": "Plan around boxes, cables and pipes. Hold the dry piece up, mark where they are, then take it down and cut the foam away from the wall. Don't press foam on a cable, and don't move one. If a cable is loose or in the way, stop and call an electrician. For a water pipe, call a plumber. For a gas pipe, always call a licensed gas fitter. The next guide, Hang drywall, covers the steel plates that keep screws out of any cable or pipe behind a strip or within 1-1/4 inches beside one.", "only": ["furring"] },
+    { "text": "Stop here if you don't have the drywall yet. Don't put up any foam until you do, because it can't be left bare.", "only": ["furring"] },
+    { "text": "Glue the foam up. Run lines of foam board adhesive 6 to 12 inches apart on the back, press the piece flat to the wall, and let it set for as long as the label says. If it won't hold, take it down and check the wall for dust or damp before you try again.", "only": ["furring"] },
+    { "text": "Seal around the foam. Run foam board sealant along the thin gaps where it meets the strips, the floor and the ceiling. If a gap is too wide for the sealant's label, cut a new piece.", "only": ["furring"] },
+    { "text": "Check every space with the work light. The insulation should run from top to bottom, be snug at the sides and around every box and pipe, and not be squashed, torn or bulging out past the framing. Refit anything that isn't, and fill bare spots with the same kind of insulation." },
+    { "text": "Photograph the whole wall before you cover it. If you need an inspection, get it now. If it doesn't pass, don't cover the wall until what they found is fixed." },
+    { "text": "Cover the wall with drywall next. Paper facing burns, so keep flames and heaters away until it's covered.", "only": ["wood", "metal"] },
+    { "text": "Cover the foam with drywall at least 1/2 inch thick, over the whole area. Foam burns, so keep flames and heaters away until it's covered.", "only": ["furring"] }
+  ],
+  "tools": [
+    { "name": "Batts to fit the wall", "cost": "$0.70-$2 per square foot", "note": "Read the steps before you buy.", "only": ["wood", "metal"] },
+    { "name": "Rigid foam board, no thicker than the strips", "cost": "$15-$30 a sheet", "note": "Read the steps before you buy.", "only": ["furring"] },
+    { "name": "Adhesive and sealant, both labeled for foam board", "cost": "$10-$20", "only": ["furring"] },
+    { "name": "Caulk and caulk gun", "cost": "$8-$20" },
+    { "name": "Tape measure and pencil", "cost": "$10-$25", "image": "tools/tape-measure.webp" },
+    { "name": "Utility knife with spare blades, and a straight board to cut against", "cost": "$8-$15", "image": "tools/utility-knife.webp", "only": ["wood", "metal"] },
+    { "name": "Long serrated insulation knife", "cost": "$10-$20", "note": "Only for mineral wool.", "only": ["wood", "metal"] },
+    { "name": "Utility knife, straightedge and small drywall saw", "cost": "$15-$30", "image": "tools/utility-knife.webp", "only": ["furring"] },
+    { "name": "Stapler", "cost": "$15-$25", "note": "Only for paper-faced batts that won't stay up.", "only": ["wood"] },
+    { "name": "Facing repair tape", "cost": "$8-$15", "note": "Only for torn paper.", "only": ["wood", "metal"] },
+    { "name": "Painter's tape", "cost": "$4-$8", "note": "To hold the breakers off and number the spaces." },
+    { "name": "Non-contact voltage tester", "cost": "$15-$30", "image": "tools/voltage-tester.webp" },
+    { "name": "Battery work light", "cost": "$15-$30", "image": "tools/work-light.webp" },
+    { "name": "Sturdy step stool", "cost": "$20-$40", "image": "tools/step-stool.webp" },
+    { "name": "Cut-resistant gloves, safety glasses and dust mask", "cost": "$15-$30", "note": "Wear a loose, long-sleeved shirt too.", "image": "tools/safety-gear.webp" }
+  ],
+  "practiceStep": "Cut and fit one piece in the easiest space, one with no boxes, cables or pipes. Don't glue or staple it. Look at it with the work light: does it reach the top and bottom, and is it snug at the sides without bulging? If not, work out why before you cut the rest.",
+  "commonMistakes": [
+    "Squashing insulation to make it fit. It works less well when it is squashed.",
+    "Leaving small gaps at the top, the sides or around boxes. Heat goes straight through them.",
+    "Covering a wall that is still damp."
+  ],
+  "goodEnough": "With the work light on, every space is full from top to bottom and snug at the sides and around every box and pipe. Nothing is squashed, torn or bulging past the framing. Any inspection you need has passed, and the drywall is ready to go on."
+}
