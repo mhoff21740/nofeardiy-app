@@ -7,6 +7,7 @@ const MAX_QUESTIONS = 5
 const MAX_QUESTIONS_WITH_VARIANTS = 7
 const REQUIRED_TEXT_FIELDS = ['id', 'title', 'summary', 'defaultReason', 'practiceStep', 'goodEnough']
 const DEFAULT_VERDICTS = ['try-it', 'practice-first', 'call-a-pro']
+const VARIANT_KEYS = ['id', 'label', 'commonMistakes']
 const ITEM_KEYS = {
   steps: ['text', 'image', 'alt', 'caption', 'only'],
   tools: ['name', 'cost', 'note', 'image', 'only'],
@@ -152,6 +153,9 @@ function checkVariant(variant: unknown, i: number, name: string): string[] {
   // The id becomes part of the web address, so keep it plain.
   if (hasText(entry.id) && !/^[a-z0-9-]+$/.test(entry.id as string)) {
     problems.push(`${name}: variant ids use only lowercase letters, numbers and dashes, not '${entry.id}'.`)
+  }
+  for (const key of Object.keys(entry)) {
+    if (!VARIANT_KEYS.includes(key)) problems.push(`${name}: unknown field '${key}' in variants.`)
   }
   if (entry.id === 'result') problems.push(`${name}: a variant can't use the id 'result'.`)
   if (entry.commonMistakes !== undefined && !Array.isArray(entry.commonMistakes)) {

@@ -230,6 +230,7 @@ describe('variant typos', () => {
     ['a misspelled key on a step', (j: any) => (j.steps[0].onyl = ['a']), /unknown field 'onyl'/],
     ['a variant that is not an object', (j: any) => j.variants.push('c'), /variant 3 needs 'id'/],
     ['an id with a slash', (j: any) => (j.variants[0].id = 'a/x'), /lowercase letters, numbers and dashes/],
+    ['a misspelled key on a variant', (j: any) => (j.variants[0].commonMistake = []), /unknown field 'commonMistake' in variants/],
     ['mistakes written as text', (j: any) => (j.variants[0].commonMistakes = 'Oops'), /commonMistakes' must be a list/],
   ])('reports %s', (_name, change, message) => {
     expect(withVariants(change)).toMatch(message)

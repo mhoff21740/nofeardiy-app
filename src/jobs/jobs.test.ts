@@ -111,8 +111,8 @@ describe('hang-drywall', () => {
 test.each(['wood', 'furring', 'metal'])('hang drywall (%s) states the code figures', (id) => {
   const text = forVariant(jobFiles.find(([, j]) => j.id === 'hang-drywall')![1], id)!.steps!.map((s) => s.text).join(' ')
   const screws = forVariant(jobFiles.find(([, j]) => j.id === 'hang-drywall')![1], id)!.steps!.find((s) => s.text.startsWith('Screw to '))!.text
-  expect(screws).toContain('16 inches apart, screws can be up to 16 inches')
-  expect(screws).toContain('24 inches apart, no more than 12 inches')
+  expect(screws).toContain('every gap is 16 inches or less, screws can be up to 16 inches apart')
+  expect(screws).toContain('any gap is more than 16 inches, no more than 12 inches')
   expect(text).toContain('1/4-inch gap')
   expect(text).not.toContain('thin scraps')
 })
