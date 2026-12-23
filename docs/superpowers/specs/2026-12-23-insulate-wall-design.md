@@ -30,7 +30,7 @@ some safety questions are asked again in the drywall check-in.
 - C, one job per material: shorter, but a beginner has to know their material first.
 
 ## What the reader gets
-Job list, then "What's your wall?", safety check-in, verdict, then steps, tools, practice step,
+Job list, then "What kind of wall is it?", safety check-in, verdict, then steps, tools, practice step,
 common mistakes and the good-enough check.
 
 Safety questions cover the same six hazards as hang-drywall: wiring, pipes, gas, damp,
@@ -58,9 +58,11 @@ opens the same wall type. A test checks that the follow-on job and versions exis
 3. Picture prompts for Codex, then pictures and captions.
 4. It goes to the live site only when you say so.
 
-## To settle by research before any wording
-- The energy-code rule for an opened wall, from the code text (so far only summaries: fill the space).
-- Furring on masonry: what foam type and thickness is allowed or needed, and whether 1/2-inch
-  drywall over strips is enough cover. If it can't be settled, the furring version tells the reader
-  to get the figure from the building department and states none.
-- Vapor retarder wording, kept the same as hang-drywall.
+## What the research settled
+- Opened wall: the code's exception asks for exposed spaces to be filled with insulation. The 2021
+  Maryland text was read as a summary only, so the guide also sends the reader to the building department.
+- Foam cover: the U.S. Department of Energy says at least 1/2-inch gypsum board over foam.
+- Foam between strips: foam makers show a full layer behind the strips. No source approves or
+  forbids pieces between strips. The furring version says so, states no R-value, and has the
+  reader ask the building department before buying.
+- Vapor retarder wording stays the same as hang-drywall.
