@@ -70,6 +70,10 @@ test.each(['#/job/fixture', '#/job/fixture/nope', '#/job/fixture/result', '#/job
   },
 )
 
+test('the choice screen asks what kind of wall it is', () => {
+  expect(draw('#/job/fixture').querySelector('h1')?.textContent).toBe('What kind of wall is it?')
+})
+
 test('choosing a variant starts the check-in', () => {
   expect(draw('#/job/fixture/a').textContent).toContain('Question 1 of')
 })
