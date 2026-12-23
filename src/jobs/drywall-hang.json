@@ -1,0 +1,174 @@
+{
+  "id": "hang-drywall",
+  "title": "Hang drywall",
+  "summary": "Cover an open, already insulated wall with 1/2-inch drywall, from measuring to the last screw. Walls only, and it stops before taping.",
+  "sources": [
+    "USG, Sheetrock Brand Installation and Finishing Guide (layout, cutting, cutouts, screw spacing, frame spacing): https://www.usg.com/api/download-center/v1/assets/f84a7c63-c8f3-50e6-85e4-df094fa95eea?download=true&country=us",
+    "CGC/USG Gypsum Construction Handbook, Cladding chapter (screw penetration, edge distance, direction on steel studs, storage): https://www.usg.com/content/dam/USG_Marketing_Communications/canada/product_promotional_materials/finished_assets/cgc-construction-handbook-ch03-cladding-can-en.pdf",
+    "CGC/USG Gypsum Construction Handbook, Framing chapter (wood furring strips, steel studs): https://www.usg.com/content/dam/USG_Marketing_Communications/canada/product_promotional_materials/finished_assets/cgc-construction-handbook-ch02-framing-can-en.pdf",
+    "WoodWorks, Construction Tolerances for Light Wood-Frame Projects (how flat and plumb framing should be): https://www.woodworks.org/resources/construction-tolerances-for-light-wood-frame-projects/",
+    "IAEI Magazine, NEC 300.4 Protection Against Physical Damage (steel plates over wires near a framing face): https://iaeimagazine.org/electrical-safety/nec-300-4-protection-against-physical-damage-why-this-overlooked-rule-still-matters-after-30-years/",
+    "U.S. EPA, Protect Your Family from Asbestos-Contaminated Vermiculite Insulation: https://www.epa.gov/asbestos/protect-your-family-asbestos-contaminated-vermiculite-insulation"
+  ],
+  "variants": [
+    {
+      "id": "wood",
+      "label": "Wood studs (2x4)",
+      "commonMistakes": [
+        "Forcing a sheet over a twisted or bowed stud instead of fixing the stud first. The screws pull through or the wall ends up wavy."
+      ]
+    },
+    {
+      "id": "furring",
+      "label": "Furring strips",
+      "commonMistakes": [
+        "Using screws long enough to go through the strip and hit the masonry behind. They stop dead, spin and leave a bump.",
+        "Covering a masonry wall that has any sign of damp."
+      ]
+    },
+    {
+      "id": "metal",
+      "label": "Metal studs",
+      "commonMistakes": [
+        "Using wood screws. Their coarse threads don't grip thin steel.",
+        "Starting at the wrong end of the wall, so the stud edge bends and the joint comes out stepped."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "wiring",
+      "kind": "safety",
+      "hazard": "electrical",
+      "text": "In the open wall, is any wiring damaged, bare, loose, outside a box where it's joined, or rubbing on a sharp metal edge? Or is there wiring you aren't sure about?",
+      "why": "Once the wall is closed you can't see a fault, and it can start a fire inside it.",
+      "stopGuidance": "Don't cover it. Have an electrician look. Many places also require an inspection of new wiring before the wall is closed, so ask your local building department."
+    },
+    {
+      "id": "pipes",
+      "kind": "safety",
+      "hazard": "plumbing",
+      "text": "Is there a water or drain pipe in this wall that drips, sweats, is unfinished, or has never been checked for leaks?",
+      "why": "A slow leak behind new drywall rots the wall before you see it.",
+      "stopGuidance": "Don't cover it. Have the leak or pipe work finished and checked first, then let everything dry."
+    },
+    {
+      "id": "gas",
+      "kind": "safety",
+      "hazard": "gas",
+      "text": "Is there a gas line in this wall that you aren't sure has been tested and protected?",
+      "why": "A screw through a gas line can leak gas into the wall.",
+      "stopGuidance": "Don't cover it. Have a licensed plumber or gas fitter check it. If you smell gas at any time, leave and call your gas company from outside."
+    },
+    {
+      "id": "damp",
+      "kind": "safety",
+      "hazard": "moisture-mold",
+      "text": "Is anything wet or moldy: the framing, the insulation, or a concrete or block wall behind it? Look for stains, white chalky crust, rust or a musty smell.",
+      "why": "Closing up a damp wall traps the water. Mold and rot then grow where you can't see them.",
+      "stopGuidance": "Find and fix where the water comes from, and let everything dry, before you cover it. If mold covers more than about a 3 by 3 foot area, call a professional."
+    },
+    {
+      "id": "vermiculite",
+      "kind": "safety",
+      "hazard": "asbestos-lead",
+      "text": "Is the insulation loose, pebble-like pieces (gray-brown or silver-gold), or is any of it anywhere in this wall?",
+      "why": "That is vermiculite. The EPA says to assume it contains asbestos.",
+      "stopGuidance": "Don't touch, sweep or vacuum it. Keep people out and hire a licensed asbestos contractor."
+    },
+    {
+      "id": "framing",
+      "kind": "safety",
+      "hazard": "structural",
+      "text": "Is any part of the framing rotted, cracked, crushed, cut through, rusted through or loose from the floor or ceiling?",
+      "why": "Drywall hides damage but doesn't fix it, and the wall may be holding up the house.",
+      "stopGuidance": "Don't cover it. Have a carpenter or contractor repair the framing first."
+    },
+    {
+      "id": "hung-before",
+      "kind": "readiness",
+      "text": "Have you hung a full sheet of drywall before?",
+      "why": "Measuring, lifting and driving screws to the right depth are all easier after one practice run."
+    }
+  ],
+  "notApplicable": [],
+  "rules": [
+    {
+      "questionId": "hung-before",
+      "answer": "no",
+      "verdict": "practice-first",
+      "reason": "Your first sheet is the one you're most likely to measure or screw wrong. A short practice on a scrap piece fixes that."
+    }
+  ],
+  "defaultVerdict": "try-it",
+  "defaultReason": "The wall passed every safety check and you've done this before.",
+  "steps": [
+    { "text": "Know the words. A sheet is one board, usually 4 feet by 8 feet. A stud is an upright in the wall that you screw into. 'On center' means measured from the middle of one upright to the middle of the next. Plumb means straight up and down. Level means flat side to side." },
+    { "text": "Check the insulation before you cover it. It should fill each space from top to bottom, be snug around boxes and pipes, and not be squashed or torn. Fill any bare spots with the same kind of insulation. Ask your building department whether someone must inspect the wall before it's closed." },
+    { "text": "If the insulation has a paper or plastic face, or a sheet of plastic over it, leave it as installed. Don't add a second layer of plastic. Two layers can trap water.", "only": ["wood", "metal"] },
+    { "text": "Furring strips are thin boards fixed flat against a wall, often concrete or block. Push and pull on each strip. It should not move at all. Fix loose ones with fasteners made for your wall (masonry screws for concrete or block), no more than 24 inches apart.", "only": ["furring"] },
+    { "text": "Check what is behind the strips again. On concrete or block, look closely at the bottom of the wall after rain. If water could get through, stop: that has to be fixed first. Don't add plastic over the insulation unless your building department tells you to.", "only": ["furring"] },
+    { "text": "Turn off the breakers for every circuit in this wall. Check each box with a non-contact voltage tester, after testing the tester on something you know is live." },
+    { "text": "Photograph the whole open wall with a tape measure held across it, from the floor, the middle and each corner. These photos show where wires and pipes are for years to come." },
+    { "text": "Protect wires and pipes near the face. Anywhere a cable or pipe is less than 1-1/4 inches from the front edge of an upright, screw or tap a steel protection plate (at least 1/16 inch thick) over that spot so a screw can't reach it.", "only": ["wood", "furring"] },
+    { "text": "Where a cable passes through a metal stud, the hole should have a plastic insert (a bushing or grommet) so the steel can't cut the cable. Fit any that are missing with the power off. If a cable is already nicked, call an electrician. Also cover any spot where a wire runs less than 1-1/4 inches from the stud face with a steel plate.", "only": ["metal"] },
+    { "text": "Look at your electrical boxes. Their front edges should end up even with the face of the new drywall, so they should stick out 1/2 inch past the framing. If one would sit deeper, have an electrician fit a box extender." },
+    { "text": "Check the spacing. Measure from the left edge of one upright to the left edge of the next. It should be 16 or 24 inches. For 1/2-inch drywall on walls it must not be more than 24 inches." },
+    { "text": "Check each corner for something to screw into. The end of every sheet needs an upright or strip behind it. Add one wherever a sheet edge would hang in the air." },
+    { "text": "Check for plumb. Hold a level upright against each upright, the longer the level the better. The bubble should sit between the lines. About 1/4 inch off over 8 feet is the most you should accept." },
+    { "text": "Check for flat. Hold a long straight board (8 feet if you can) sideways across the uprights, near the top, middle and bottom. Or stretch a tight string across them with a 3/4-inch block under each end. Each upright should be within 1/8 inch of its neighbors. Mark 'low' where there is a gap behind the board and 'high' where the board rocks on it." },
+    { "text": "Fix low studs with shims: thin strips of cardboard or wood stapled to the face of the stud until it meets the straightedge. Shave high spots with a hand plane or rasp. Replace a stud that is badly bowed or twisted. Check again with the straightedge.", "only": ["wood"] },
+    { "text": "Fix low strips by sliding shims between the strip and the wall, then tighten the fastener through the shim. Shave a high strip with a hand plane or rasp. Check again with the straightedge.", "only": ["furring"] },
+    { "text": "Don't shim or shave metal studs to hide a bend. Metal studs sit in a track at the floor and ceiling: twist a stud that isn't square to the wall back into place, slide one that is off its mark, and replace a bent one. Check again with the straightedge.", "only": ["metal"] },
+    { "text": "Check which way the studs face. Seen from above, each stud is shaped like a C. All the open sides should face the same way. You will start hanging at the end the open sides face toward and work to the other end. Mark an arrow on the floor so you don't forget.", "only": ["metal"] },
+    { "text": "Mark where every upright is. Put a piece of tape or a pencil line on the floor and on the ceiling at the center of each one. After a sheet covers them, these marks tell you where to screw." },
+    { "text": "Measure the wall. Measure the width near the ceiling, in the middle and near the floor. Measure the height at both ends and in the middle. Write all six down. If they differ, the room isn't square, which is normal: always cut to the measurement where that piece will actually go." },
+    { "text": "Draw the wall on paper and plan the sheets. Sideways (long edge across the uprights) usually means fewer joints: an 8-foot-tall wall takes two 4-foot rows. Upright also works. Every end of a sheet must land on the middle of an upright." },
+    { "text": "Stagger the ends. Where two sheets meet end to end in the top row, the bottom row's joint should be on a different upright. Don't put a joint directly above or below a corner of a window or door, because it tends to crack there." },
+    { "text": "Get the sheets in. Carry each one on its edge with a helper. Stack them flat on scraps of wood, indoors and dry, not leaning against the wall for days." },
+    { "text": "To cut a sheet, lay it with the light-colored face up. Mark the size at two points and join them. Hold a straightedge on the line, wear a glove on that hand, and score (cut the paper and slightly into the core) with a sharp knife, keeping your fingers out of the blade's path. Snap the board back, then cut the paper on the other side. Smooth the edge with a rasp." },
+    { "text": "For a wall that is out of square, don't assume a right angle. Measure the length at the top edge of the piece and again at the bottom edge, mark both on the sheet, and join the two marks with a straight line. Cut along that slanted line. A piece that must be forced is too big: trim it." },
+    { "text": "Measure for every outlet or switch box before the sheet covers it. From where the sheet's left edge will be, measure across to the left side and to the right side of the box. From where the sheet's top edge will be, measure down to the top and to the bottom of the box. Write all four down and check them twice." },
+    { "text": "Worked example: the box's sides are 17 and 20 inches from the sheet's left edge, and its top and bottom are 32 and 36 inches below the sheet's top edge. On the face of the sheet, draw upright lines at 17 and 20 and level lines at 32 and 36. The rectangle where they cross is your hole. Cut it with a jab saw along the lines, wearing a dust mask." },
+    { "text": "For a window or door, measure the same way: distances from the sheet's edges to each side of the opening. Plan it so the sheet runs past the opening and you cut a notch out of it, not so two sheets meet at its corner." },
+    { "text": "Hang the top row first. Lift it with a helper or a panel lifter until it is snug against the ceiling. Working alone without a lifter, first screw two scrap blocks into the uprights 48 inches below the ceiling and rest the sheet on them. Check the sheet's end sits on the middle of an upright.", "only": ["wood", "furring"] },
+    { "text": "Start at the end with your arrow and hang the top row first, snug against the ceiling, with a helper or a panel lifter. Where two sheets will meet on a stud, the first sheet must sit on the half of the stud nearest its open side. Don't screw blocks into metal studs to hold weight.", "only": ["metal"] },
+    { "text": "Set your drill or screw gun so the screw head ends just below the surface, leaving a small dimple with the paper unbroken. Test on a scrap first. A torn paper face no longer holds: drive another screw about 2 inches away." },
+    { "text": "Screw to wood studs with 1-1/4 inch Type W drywall screws (coarse threads). Press the sheet tight to the stud. Start in the middle of the sheet and work outward. Space screws no more than 16 inches apart along every stud, and at least 3/8 inch in from any edge or end.", "only": ["wood"] },
+    { "text": "Screw to furring with coarse-thread Type W drywall screws, 1-1/4 inch on a 3/4-inch strip. Don't use longer: they would hit the wall behind. Start in the middle of the sheet and work outward. Space screws no more than 16 inches apart along every strip, and at least 3/8 inch in from any edge or end.", "only": ["furring"] },
+    { "text": "Screw to metal studs with 1-inch Type S drywall screws (fine threads). Each must go at least 3/8 inch past the steel. Hold the drill straight and steady so the point bites without spinning. Start at the open side of the stud, work outward from the middle, no more than 16 inches apart and at least 3/8 inch from any edge.", "only": ["metal"] },
+    { "text": "If a screw misses the upright or spins without biting, back it out. Check your floor and ceiling marks, and drive a new one beside it." },
+    { "text": "Hang the bottom row. Butt it up against the top row without forcing it, with the end joints on different uprights. Keep it off the floor by resting it on thin scraps while you screw, then pull them out. The baseboard will cover the gap. Screw it the same way." },
+    { "text": "At an inside corner, push the second sheet against the first and screw its end to the corner upright. At an outside corner, let one sheet's end lap over the other's and screw both to the same corner upright." },
+    { "text": "Check your work. Run a wide knife blade across every screw: if it clicks, drive that screw a little deeper. Hold your straightedge across the joints to find steps. Cut out any box hole that's covered, and make sure the boxes sit even with the face. Keep the breakers off until cover plates are on." },
+    { "text": "You've hung the wall. It still needs tape, joint compound and sanding before paint, which is a separate job." }
+  ],
+  "tools": [
+    { "name": "1/2-inch drywall sheets", "cost": "$12-$20 each", "note": "Buy one spare." },
+    { "name": "25-foot tape measure and pencil", "cost": "$10-$25" },
+    { "name": "4-foot T-square", "cost": "$15-$30" },
+    { "name": "Utility knife with spare blades", "cost": "$8-$15" },
+    { "name": "Jab saw and drywall rasp", "cost": "$12-$25" },
+    { "name": "Drill or screw gun with a depth-stop bit", "cost": "$5-$10 for the bit; borrow or rent the drill" },
+    { "name": "Level (4 feet or longer) and a long straight board", "cost": "$20-$45" },
+    { "name": "String line and two 3/4-inch blocks", "cost": "$3-$10" },
+    { "name": "Non-contact voltage tester", "cost": "$15-$30" },
+    { "name": "Gloves, safety glasses and dust mask", "cost": "$15-$30" },
+    { "name": "Panel lifter (helpful, essential if alone)", "cost": "$40-$60 a day to rent" },
+    { "name": "1-1/4 inch Type W drywall screws (coarse thread)", "cost": "$8-$12", "only": ["wood", "furring"] },
+    { "name": "1-inch Type S drywall screws (fine thread)", "cost": "$8-$12", "only": ["metal"] },
+    { "name": "Shims, stapler and hand plane or wood rasp", "cost": "$15-$35", "only": ["wood", "furring"] },
+    { "name": "Steel protection plates", "cost": "$5-$10" },
+    { "name": "Masonry screws and a hammer drill", "cost": "$10-$20 for screws; rent the drill", "note": "Only if a strip is loose.", "only": ["furring"] },
+    { "name": "Plastic cable bushings", "cost": "$3-$8", "only": ["metal"] }
+  ],
+  "practiceStep": "Before the real wall, screw a scrap of drywall to a scrap of your framing. Drive about ten screws until you can leave a dimple without tearing the paper every time. Then practice one outlet cutout on scrap: measure, draw, cut and hold it against a box.",
+  "commonMistakes": [
+    "Skipping the flat check, then finding bumps and hollows after the wall is painted.",
+    "Measuring the wall once and assuming it's square.",
+    "Forgetting to mark where the uprights are before covering them.",
+    "Lining up joints at the corner of a window or door.",
+    "Driving screws so deep that they tear the paper."
+  ],
+  "goodEnough": "Every screw sits just below the surface with the paper unbroken, joints meet without a step you can catch with a straightedge, no sheet moves when you press on it, and every box is open and even with the face. Small gaps between sheets are fine: tape and compound cover them later."
+}
