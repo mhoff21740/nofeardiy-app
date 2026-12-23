@@ -130,3 +130,13 @@ Save into `public/tools/`. Match `public/tools/jab-saw.webp`: one object, or the
 15. `work-light.webp`: a battery work light on a small stand, switched on
 16. `masonry-screws-and-drill.webp`: a yellow hammer drill with three blue masonry screws beside it
 17. `cable-bushings.webp`: two round black plastic cable bushings, one split open on one side
+
+## Redo 1: five pictures from batches 1 to 3
+
+Overwrite these files in `public/steps/hang-drywall/`. Wood wall. "Rules for every batch" still apply.
+
+1. `words.webp`: Keep the current picture exactly, but remove every screw from the drywall sheet, so its face is plain.
+2. `measure-wall.webp`: The whole wood wall from the front with six yellow tape measures on it, evenly spread. Three run sideways across the full width: near the ceiling, in the middle, near the floor. Three run from floor to ceiling: at the left end, in the middle, at the right end. The studs and insulation stay visible between them.
+3. `floor-gap.webp`: Extreme close-up, side view, of the spot where the wall meets the floor. A thick white drywall sheet with bold ink outlines stands against the front of a light-brown stud. The stud rests on the gray floor. The sheet stops short of the floor, and the empty space under it is filled with solid tape-measure yellow so it stands out. The gap is in the middle of the picture and large enough to see at a glance.
+4. `bottom-row.webp`: Same view as the current picture: a drywall sheet resting on two thin wood spacers on the floor, its top edge touching the sheet above. All screws sit in two perfectly straight upright columns, evenly spaced, one at the left end of the sheet and one farther right. The yellow drill is driving the next screw in the right column, exactly in line with the others.
+5. `wood-screws.webp`: Side view, cut through the wall, in three flat layers from right to left: the off-white drywall sheet, the light-brown wood stud, then tan insulation. A yellow drill on the right points straight left. Its coarse-threaded screw goes through the drywall and well into the stud, with the head just below the drywall's face. Above and below it, two more finished screws sit in the same upright line, evenly spaced.
