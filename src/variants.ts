@@ -12,5 +12,6 @@ export function forVariant(job: Job, variantId: string): Job | undefined {
     tools: job.tools.filter(applies),
     commonMistakes: [...job.commonMistakes, ...(variant.commonMistakes ?? [])],
     variants: undefined,
+    next: job.next && { ...job.next, job: `${job.next.job}/${variantId}` },
   }
 }

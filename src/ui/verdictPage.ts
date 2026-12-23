@@ -80,6 +80,12 @@ function comparisonBox(comparison: Comparison): HTMLElement {
   return box
 }
 
+function nextLink(next: NonNullable<Job['next']>): HTMLElement {
+  const link = element('a', next.label, 'back')
+  link.href = `#/job/${next.job}`
+  return link
+}
+
 // How-to sections are for jobs you can try or practice. Not for Stop or Call a pro.
 function howToSections(job: Job): HTMLElement[] {
   return [
@@ -88,6 +94,7 @@ function howToSections(job: Job): HTMLElement[] {
     section('A practice step', element('p', job.practiceStep)),
     section('Common mistakes', bulletList(job.commonMistakes), ...(job.comparisons ?? []).map(comparisonBox)),
     section('How to tell it’s good enough', element('p', job.goodEnough)),
+    ...(job.next ? [nextLink(job.next)] : []),
   ]
 }
 

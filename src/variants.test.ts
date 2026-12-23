@@ -27,3 +27,10 @@ test('keeps shared and matching items in order, adds the mistakes and names the 
 test('an unknown choice gives nothing', () => {
   expect(forVariant(job, 'nope')).toBeUndefined()
 })
+
+test('the next job opens the same choice, and a job without one stays without', () => {
+  const withNext = { ...job, next: { job: 'later', label: 'Next: Later' } }
+  expect(forVariant(withNext, 'a')!.next).toEqual({ job: 'later/a', label: 'Next: Later' })
+  expect(withNext.next.job).toBe('later')
+  expect(forVariant(job, 'a')!.next).toBeUndefined()
+})

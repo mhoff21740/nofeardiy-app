@@ -243,3 +243,13 @@ describe('variant typos', () => {
     expect(text).toMatch(/unknown variant 'a'/)
   })
 })
+
+describe('next job', () => {
+  test('is fine when complete', () => {
+    expect(problemsFor((job) => (job.next = { job: 'later', label: 'Next: Later' }))).toBe('')
+  })
+
+  test.each([['later'], [null], [{ label: 'Next: Later' }], [{ job: 'later' }]])('reports %j', (next) => {
+    expect(problemsFor((job) => (job.next = next))).toBe("sample: 'next' needs a 'job' and a 'label'.")
+  })
+})

@@ -121,6 +121,12 @@ function checkComparisons(comparisons: unknown, name: string): string[] {
   )
 }
 
+function checkNext(job: Obj, name: string): string[] {
+  const next = job.next
+  if (next === undefined || (isObject(next) && hasText(next.job) && hasText(next.label))) return []
+  return [`${name}: 'next' needs a 'job' and a 'label'.`]
+}
+
 // Catches typos that would otherwise silently show a step or tool to the wrong readers.
 function checkItems(job: Obj, field: 'steps' | 'tools', ids: Set<unknown>, name: string): string[] {
   const problems: string[] = []
@@ -195,5 +201,6 @@ export function validateJob(job: unknown): string[] {
     ...checkHazards(questions, notApplicable, name),
     ...checkSteps(job.steps, name),
     ...checkComparisons(job.comparisons, name),
+    ...checkNext(job, name),
   ]
 }

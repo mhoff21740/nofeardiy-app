@@ -96,6 +96,7 @@ export interface Job {
   steps?: Step[]
   comparisons?: Comparison[]
   variants?: Variant[]
+  next?: { job: string; label: string } // the job that follows this one: its id, and the link text
 }
 
 export interface StopNote {

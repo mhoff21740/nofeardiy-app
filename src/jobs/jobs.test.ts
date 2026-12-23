@@ -60,6 +60,14 @@ describe('job files', () => {
       for (const tool of job.tools) expect(pictures, tool.name).toContain(tool.image)
     })
 
+    test('its next job exists and has the same versions', () => {
+      if (!job.next) return
+      const next = jobFiles.map(([, j]) => j).find((j) => j.id === job.next!.job)
+      expect(next, job.next.job).toBeDefined()
+      expect((next!.variants ?? []).map((v) => v.id)).toEqual(expect.arrayContaining((job.variants ?? []).map((v) => v.id)))
+      expect(Boolean(next!.variants)).toBe(Boolean(job.variants))
+    })
+
     test('passes validation with no problems', () => {
       expect(validateJob(job)).toEqual([])
     })

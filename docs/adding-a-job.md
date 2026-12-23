@@ -18,7 +18,7 @@ Copy an existing job file, rename it (for example `toilet-flapper.json`), and ch
 | `id` | Short name used in the web address. Lowercase with dashes, different from every other job |
 | `title`, `summary` | What the job list shows |
 | `sources` | Real pages or manuals the advice comes from. At least one |
-| `questions` | 3 to 5 questions, including at least one safety question |
+| `questions` | 3 to 5 questions (up to 7 for a job with `variants`), including at least one safety question |
 | `notApplicable` | Dangers this job doesn't involve, each with a reason |
 | `rules` | What a readiness answer does to the verdict |
 | `defaultVerdict`, `defaultReason` | The result when no rule applies: `try-it`, `practice-first` or `call-a-pro` |
@@ -26,6 +26,9 @@ Copy an existing job file, rename it (for example `toilet-flapper.json`), and ch
 | `tools` | Each has `name`, `cost`, `image`, and an optional `note` |
 | `practiceStep`, `commonMistakes`, `goodEnough` | The practice advice, the mistakes to avoid, and how to tell the result is fine |
 | `comparisons` | Optional. A good picture next to a bad one: `caption`, `good`, `goodAlt`, `bad`, `badAlt` |
+| `variants` | Optional. Versions of the job, picked before the check-in: `id`, `label`, and optional extra `commonMistakes` |
+| `only` | Optional, on a step or tool. The variant ids it's for, like `["wood"]`. Leave it out to show it for every version |
+| `next` | Optional. The job that follows this one: `job` (its `id`) and `label` (the link text). Both jobs need the same variant ids |
 
 ### Questions
 

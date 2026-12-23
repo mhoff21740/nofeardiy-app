@@ -177,3 +177,27 @@ test('leaves out "What we considered" when there is nothing to list', () => {
   renderVerdict(root, { ...job, notApplicable: [] }, practiceDecision)
   expect(root.textContent).not.toContain('What we considered')
 })
+
+describe('next job link', () => {
+  const next = { job: 'later/a', label: 'Next: Later' }
+  const links = (verdict: Verdict, withNext = true) => {
+    const root = document.createElement('div')
+    const decision = verdict === 'stop' ? stopDecision : { verdict, reasons: ['Why.'], stopNotes: [] }
+    renderVerdict(root, withNext ? { ...job, next } : job, decision)
+    return Array.from(root.querySelectorAll('a'))
+      .filter((a) => a.textContent?.startsWith('Next'))
+      .map((a) => [a.textContent, a.getAttribute('href')])
+  }
+
+  test.each(['try-it', 'practice-first'] as const)('shows once on %s', (verdict) => {
+    expect(links(verdict)).toEqual([['Next: Later', '#/job/later/a']])
+  })
+
+  test.each(['stop', 'call-a-pro'] as const)('never shows on %s', (verdict) => {
+    expect(links(verdict)).toEqual([])
+  })
+
+  test('does not show for a job without one', () => {
+    expect(links('try-it', false)).toEqual([])
+  })
+})
