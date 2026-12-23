@@ -2,7 +2,9 @@
 
 **Should you try that home repair yourself?** nofeardiy is for people who believe they break more than they fix, but want to learn to fix.
 
-> **Status: design stage.** Nothing is built yet. This page describes what is planned.
+**Try it: https://mhoff21740.github.io/nofeardiy-app/**
+
+> **Status: version 1 is live,** with three jobs: cut and fit drywall, patch a small hole, and replace a light switch. It hasn't been tested on real jobs yet.
 
 ## The problem
 
@@ -13,7 +15,7 @@ Most tutorials start after you've already decided to do it yourself. For a begin
 - Can I practice before I change something permanently?
 - Is hiring someone actually the smarter call?
 
-## How it will work
+## How it works
 
 1. **Pick a small job**, such as cutting and fitting drywall.
 2. **Answer a short check-in.** A few quick questions about your situation.
@@ -26,7 +28,7 @@ Most tutorials start after you've already decided to do it yourself. For a begin
 | **Call a pro** | The cost of a mistake is higher than the cost of help |
 | **Stop** | Something may be dangerous. Find out more before touching it |
 
-For jobs you can try or practice, you'll also see the tools and rough cost, one practice step, common mistakes, and how to tell whether the result is good enough.
+For jobs you can try or practice, you'll also see numbered steps with pictures, the tools and rough cost, one practice step, common mistakes, and how to tell whether the result is good enough.
 
 **Example (drywall):** you have the tools but haven't made this cut before, so the verdict is *Practice first*. Make a cardboard template, test the fit, then try the cut on a scrap piece.
 
@@ -37,16 +39,28 @@ For jobs you can try or practice, you'll also see the tools and rough cost, one 
 ## Roadmap
 
 - [x] Shape the idea and draft the design
-- [ ] Approve the design and plan the build
-- [ ] Version 1: a phone-friendly web app with three hand-written jobs (cut and fit drywall, patch a small hole, replace a light switch)
+- [x] Approve the design and plan the build
+- [x] Version 1: a phone-friendly web app with three hand-written jobs (cut and fit drywall, patch a small hole, replace a light switch)
 - [ ] Test it on real jobs
 - [ ] Later: AI help for jobs that haven't been written yet
 
 Full details: [v1 design document](docs/superpowers/specs/2026-12-14-nofeardiy-v1-design.md)
 
+## Run it on your own computer
+
+You need [Node.js](https://nodejs.org/).
+
+```
+npm install     # once
+npm run dev     # preview in a browser
+npm test        # check the code and the job files
+```
+
+To change a job or add one, see [Adding or editing a job](docs/adding-a-job.md).
+
 ## Built while learning
 
-The author isn't a developer. This project is also how they're learning to build software, and a plain-English learning log will grow in `docs/` as the work goes on.
+The author isn't a developer. This project is also how they're learning to build software, and there is a plain-English [learning log](docs/learning-log.md).
 
 ## Disclaimer
 

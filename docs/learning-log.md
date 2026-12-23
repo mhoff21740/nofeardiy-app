@@ -95,3 +95,25 @@ Plain-English notes on each new idea, added as the project grows. Newest tasks g
 **Don't rely on color alone.** Each verdict is also a *word* ("Stop", "Call a pro"), and the chosen answer gets a check mark. Someone who can't tell red from green still gets the message.
 
 **A bug found by looking.** The screenshot showed a "Call a pro" page that also listed tools to buy. That contradicted the design (how-to steps are only for jobs you can try or practice). We wrote a failing test for it, fixed it, and watched it pass. Looking at the real thing caught what the earlier tests didn't think to ask.
+
+## Tasks 5, 6 and 11: more jobs and going live
+
+**Adding data, not code.** The second and third jobs were just new JSON files. The app and the tests picked them up without changes, which is the payoff of keeping content separate from code.
+
+**Stricter where the risk is higher.** The light switch job has tighter stops than the drywall ones, and a first-timer is told to call a pro even when every safety check passes.
+
+**GitHub Pages and Actions.** Pages hosts the site for free. An Action is a script GitHub runs for you: on every push to `main` it installs, tests, builds and publishes. A failing test stops the publish.
+
+**Base path.** The live site sits in a subfolder (`/nofeardiy-app/`), not at the top of a domain. Links to files have to include it, or they work on your computer and break online.
+
+## Later: looks and pictures
+
+**CSS variables.** Colors and corner sizes are named once (like `--tape` for the yellow) and reused, so changing the look means changing one line.
+
+**WebP and lazy loading.** WebP is a small picture format. `loading="lazy"` waits to download a picture until you scroll near it, which saves phone data.
+
+**Alt text.** A written description for people who can't see a picture. A picture that only repeats the words beside it (the tool pictures) gets empty alt text, so screen readers skip it.
+
+**Checking generated pictures.** Image generators get direction and small details wrong. Each picture was looked at before it went in, and weak ones were redone.
+
+**Tests for missing files.** A test lists the picture files and checks that every path in a job points to one, so a typo can't publish a broken picture.
