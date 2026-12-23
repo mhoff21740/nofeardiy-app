@@ -4,6 +4,7 @@ type Obj = Record<string, unknown>
 
 const MIN_QUESTIONS = 3
 const MAX_QUESTIONS = 5
+const MAX_QUESTIONS_WITH_VARIANTS = 7
 const REQUIRED_TEXT_FIELDS = ['id', 'title', 'summary', 'defaultReason', 'practiceStep', 'goodEnough']
 const DEFAULT_VERDICTS = ['try-it', 'practice-first', 'call-a-pro']
 
@@ -34,11 +35,11 @@ function checkRequiredFields(job: Obj, name: string): string[] {
   return problems
 }
 
-function checkQuestions(questions: Obj[], name: string): string[] {
+function checkQuestions(questions: Obj[], max: number, name: string): string[] {
   const problems: string[] = []
-  if (questions.length < MIN_QUESTIONS || questions.length > MAX_QUESTIONS) {
+  if (questions.length < MIN_QUESTIONS || questions.length > max) {
     problems.push(
-      `${name}: a check-in needs ${MIN_QUESTIONS} to ${MAX_QUESTIONS} questions, but this has ${questions.length}.`,
+      `${name}: a check-in needs ${MIN_QUESTIONS} to ${max} questions, but this has ${questions.length}.`,
     )
   }
   const seen = new Set<unknown>()
@@ -115,6 +116,36 @@ function checkComparisons(comparisons: unknown, name: string): string[] {
   )
 }
 
+function checkVariants(job: Obj, name: string): string[] {
+  if (job.variants === undefined) return []
+  const variants = asList(job.variants).filter(isObject)
+  if (variants.length === 0) return [`${name}: 'variants' must be a list with at least one entry.`]
+  const problems: string[] = []
+  const ids = new Set<unknown>()
+  variants.forEach((variant, i) => {
+    for (const field of ['id', 'label']) {
+      if (!hasText(variant[field])) problems.push(`${name}: variant ${i + 1} needs '${field}'.`)
+    }
+    if (ids.has(variant.id)) problems.push(`${name}: two variants share the id '${variant.id}'.`)
+    if (variant.id === 'result') problems.push(`${name}: a variant can't use the id 'result'.`)
+    ids.add(variant.id)
+  })
+  for (const field of ['steps', 'tools']) {
+    const items = asList(job[field]).filter(isObject)
+    for (const item of items) {
+      for (const id of asList(item.only)) {
+        if (!ids.has(id)) problems.push(`${name}: one of the ${field} is for an unknown variant '${id}'.`)
+      }
+    }
+    for (const id of ids) {
+      if (!items.some((item) => item.only === undefined || asList(item.only).includes(id))) {
+        problems.push(`${name}: variant '${id}' has no ${field}.`)
+      }
+    }
+  }
+  return problems
+}
+
 // Returns a list of plain-English problems. An empty list means the job is fine.
 export function validateJob(job: unknown): string[] {
   if (!isObject(job)) return ['This job file isn’t a valid job (expected an object with fields).']
@@ -124,7 +155,8 @@ export function validateJob(job: unknown): string[] {
   const notApplicable = asList(job.notApplicable).filter(isObject)
   return [
     ...checkRequiredFields(job, name),
-    ...checkQuestions(questions, name),
+    ...checkQuestions(questions, job.variants ? MAX_QUESTIONS_WITH_VARIANTS : MAX_QUESTIONS, name),
+    ...checkVariants(job, name),
     ...checkRules(rules, questions, name),
     ...checkHazards(questions, notApplicable, name),
     ...checkSteps(job.steps, name),

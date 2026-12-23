@@ -181,3 +181,36 @@ describe('validateJob comparisons', () => {
     expect(problemsFor((job) => (job.comparisons = [{ ...full, badAlt: '' }]))).toContain("comparison 1 needs 'badAlt'")
   })
 })
+
+describe('variants', () => {
+  const two = () => [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }]
+  const extra = (n: number) =>
+    Array.from({ length: n }, (_, i) => ({ id: `x${i}`, kind: 'readiness', text: 'x?', why: 'x' }))
+  const withVariants = (change: (job: Record<string, any>) => void) =>
+    problemsFor((job) => {
+      job.variants = two()
+      job.steps = [{ text: 'Shared.' }]
+      change(job)
+    })
+
+  test('a job with variants and nothing wrong has no problems', () => {
+    expect(withVariants(() => {})).toBe('')
+  })
+
+  test.each([
+    ['a variant without a label', (j: any) => delete j.variants[0].label, /variant 1 needs 'label'/],
+    ['two variants sharing an id', (j: any) => (j.variants[1].id = 'a'), /two variants share the id 'a'/],
+    ["the id 'result'", (j: any) => (j.variants[0].id = 'result'), /can't use the id 'result'/],
+    ['a mistyped only on a step', (j: any) => (j.steps[0].only = ['aa']), /unknown variant 'aa'/],
+    ['a mistyped only on a tool', (j: any) => (j.tools[0].only = ['zz']), /unknown variant 'zz'/],
+    ['a variant with no steps', (j: any) => (j.steps[0].only = ['a']), /variant 'b' has no steps/],
+    ['a variant with no tools', (j: any) => (j.tools[0].only = ['a']), /variant 'b' has no tools/],
+  ])('reports %s', (_name, change, message) => {
+    expect(withVariants(change)).toMatch(message)
+  })
+
+  test('allows 7 questions but not 8', () => {
+    expect(withVariants((j) => j.questions.push(...extra(4)))).toBe('')
+    expect(withVariants((j) => j.questions.push(...extra(5)))).toMatch(/needs 3 to 7 questions, but this has 8/)
+  })
+})

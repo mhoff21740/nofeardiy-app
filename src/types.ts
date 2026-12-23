@@ -50,6 +50,7 @@ export interface Tool {
   name: string
   cost: string // rough US dollars, like "$12–$20"
   note?: string
+  only?: string[] // variant ids; leave out to show for all
   image?: string // small picture of the tool; path under public/. Decorative, the name is beside it.
 }
 
@@ -58,6 +59,7 @@ export interface Step {
   text: string
   image?: string // path under public/, like "steps/drywall-patch-hole/1.webp"
   alt?: string
+  only?: string[] // variant ids; leave out to show for all
   caption?: string // only for a detail the picture alone makes easy to miss
 }
 
@@ -68,6 +70,13 @@ export interface Comparison {
   goodAlt: string
   bad: string
   badAlt: string
+}
+
+// One version of a job, such as what the drywall is fastened to.
+export interface Variant {
+  id: string
+  label: string
+  commonMistakes?: string[] // added to the shared ones
 }
 
 export interface Job {
@@ -86,6 +95,7 @@ export interface Job {
   goodEnough: string
   steps?: Step[]
   comparisons?: Comparison[]
+  variants?: Variant[]
 }
 
 export interface StopNote {
