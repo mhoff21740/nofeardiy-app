@@ -23,3 +23,9 @@ describe('parseRoute', () => {
     expect(parseRoute('#/job/')).toEqual({ screen: 'list' })
   })
 })
+
+test('reads the variant from check-in and result addresses', () => {
+  expect(parseRoute('#/job/hang/metal')).toEqual({ screen: 'checkin', jobId: 'hang', variantId: 'metal' })
+  expect(parseRoute('#/job/hang/metal/result')).toEqual({ screen: 'result', jobId: 'hang', variantId: 'metal' })
+  expect(parseRoute('#/job/hang/metal/nonsense')).toEqual({ screen: 'list' })
+})

@@ -5,6 +5,7 @@ import { icon, type IconName } from './icons'
 const JOB_ICONS: Record<string, IconName> = {
   'drywall-cut-fit': 'wall',
   'drywall-patch-hole': 'patch',
+  'hang-drywall': 'wall',
   'light-switch-replace': 'switch',
 }
 

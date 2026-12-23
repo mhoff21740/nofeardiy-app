@@ -1,8 +1,10 @@
 import { decide } from './verdict'
 import type { Answer, Job } from './types'
 import { parseRoute } from './router'
+import { forVariant } from './variants'
 import { renderCheckIn } from './ui/checkIn'
 import { renderJobList } from './ui/jobList'
+import { renderVariantPicker } from './ui/variantPicker'
 import { renderVerdict } from './ui/verdictPage'
 
 // Answers live only in memory, so a refresh starts the check-in over.
@@ -13,23 +15,30 @@ const sharedAnswers: AnswerStore = new Map()
 // Decides which screen to draw for the current web address.
 export function renderApp(root: HTMLElement, hash: string, jobs: Job[], store: AnswerStore = sharedAnswers): void {
   const route = parseRoute(hash)
-  const job = route.screen === 'list' ? undefined : jobs.find((j) => j.id === route.jobId)
-  if (!job || route.screen === 'list') {
+  const found = route.screen === 'list' ? undefined : jobs.find((j) => j.id === route.jobId)
+  if (!found || route.screen === 'list') {
     renderJobList(root, jobs)
     return
   }
+  const job = found.variants ? forVariant(found, route.variantId ?? '') : found
+  if (!job) {
+    renderVariantPicker(root, found)
+    return
+  }
+  // The job's address, and the key its answers are saved under.
+  const key = found.variants ? `${job.id}/${route.variantId}` : job.id
   if (route.screen === 'checkin') {
     renderCheckIn(root, job, (answers) => {
-      store.set(job.id, answers)
-      window.location.hash = `#/job/${job.id}/result`
+      store.set(key, answers)
+      window.location.hash = `#/job/${key}/result`
     })
     return
   }
-  const answers = store.get(job.id)
+  const answers = store.get(key)
   if (!answers) {
     // Refreshed, or opened a result link directly: there's nothing to show, so start the check-in.
-    window.location.replace(`#/job/${job.id}`)
-    renderApp(root, `#/job/${job.id}`, jobs, store)
+    window.location.replace(`#/job/${key}`)
+    renderApp(root, `#/job/${key}`, jobs, store)
     return
   }
   renderVerdict(root, job, decide(job, answers))
