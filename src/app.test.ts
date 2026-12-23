@@ -82,3 +82,22 @@ test('answers for one variant do not open another’s result', () => {
   draw('#/job/fixture/b/result', new Map([['fixture/a', calm]]))
   expect(window.location.hash).toBe('#/job/fixture/b')
 })
+
+test('a job without variants shows the list for an address that names one', () => {
+  const root = document.createElement('div')
+  renderApp(root, '#/job/drywall-cut-fit/foo', jobs)
+  expect(root.querySelectorAll('a[href^="#/job/"]').length).toBe(jobs.length)
+})
+
+test('finishing a variant check-in saves the answers so its result opens', () => {
+  const store = new Map()
+  const root = draw('#/job/fixture/a', store)
+  for (const question of withVariants.questions) {
+    const buttons = Array.from(root.querySelectorAll('button.choice')) as HTMLButtonElement[]
+    buttons.find((b) => b.textContent === 'No')!.click()
+    expect(question.id).toBeTruthy()
+  }
+  expect(window.location.hash).toBe('#/job/fixture/a/result')
+  renderApp(root, window.location.hash, [withVariants], store)
+  expect(root.textContent).toContain('Fixture: Wood')
+})

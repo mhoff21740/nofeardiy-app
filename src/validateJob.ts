@@ -7,6 +7,10 @@ const MAX_QUESTIONS = 5
 const MAX_QUESTIONS_WITH_VARIANTS = 7
 const REQUIRED_TEXT_FIELDS = ['id', 'title', 'summary', 'defaultReason', 'practiceStep', 'goodEnough']
 const DEFAULT_VERDICTS = ['try-it', 'practice-first', 'call-a-pro']
+const ITEM_KEYS = {
+  steps: ['text', 'image', 'alt', 'caption', 'only'],
+  tools: ['name', 'cost', 'note', 'image', 'only'],
+}
 
 function isObject(value: unknown): value is Obj {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -116,34 +120,60 @@ function checkComparisons(comparisons: unknown, name: string): string[] {
   )
 }
 
-function checkVariants(job: Obj, name: string): string[] {
-  if (job.variants === undefined) return []
-  const variants = asList(job.variants).filter(isObject)
-  if (variants.length === 0) return [`${name}: 'variants' must be a list with at least one entry.`]
+// Catches typos that would otherwise silently show a step or tool to the wrong readers.
+function checkItems(job: Obj, field: 'steps' | 'tools', ids: Set<unknown>, name: string): string[] {
   const problems: string[] = []
-  const ids = new Set<unknown>()
-  variants.forEach((variant, i) => {
-    for (const field of ['id', 'label']) {
-      if (!hasText(variant[field])) problems.push(`${name}: variant ${i + 1} needs '${field}'.`)
+  const items = asList(job[field]).filter(isObject)
+  for (const item of items) {
+    for (const key of Object.keys(item)) {
+      if (!ITEM_KEYS[field].includes(key)) problems.push(`${name}: unknown field '${key}' in ${field}.`)
     }
-    if (ids.has(variant.id)) problems.push(`${name}: two variants share the id '${variant.id}'.`)
-    if (variant.id === 'result') problems.push(`${name}: a variant can't use the id 'result'.`)
-    ids.add(variant.id)
-  })
-  for (const field of ['steps', 'tools']) {
-    const items = asList(job[field]).filter(isObject)
-    for (const item of items) {
-      for (const id of asList(item.only)) {
-        if (!ids.has(id)) problems.push(`${name}: one of the ${field} is for an unknown variant '${id}'.`)
-      }
+    if (!('only' in item)) continue
+    if (!Array.isArray(item.only) || item.only.length === 0) {
+      problems.push(`${name}: 'only' must be a list of variant ids (in ${field}).`)
     }
-    for (const id of ids) {
-      if (!items.some((item) => item.only === undefined || asList(item.only).includes(id))) {
-        problems.push(`${name}: variant '${id}' has no ${field}.`)
-      }
+    for (const id of asList(item.only)) {
+      if (!ids.has(id)) problems.push(`${name}: one of the ${field} is for an unknown variant '${id}'.`)
+    }
+  }
+  for (const id of ids) {
+    if (!items.some((item) => item.only === undefined || asList(item.only).includes(id))) {
+      problems.push(`${name}: variant '${id}' has no ${field}.`)
     }
   }
   return problems
+}
+
+function checkVariant(variant: unknown, i: number, name: string): string[] {
+  const entry = isObject(variant) ? variant : {}
+  const problems = ['id', 'label']
+    .filter((field) => !hasText(entry[field]))
+    .map((field) => `${name}: variant ${i + 1} needs '${field}'.`)
+  // The id becomes part of the web address, so keep it plain.
+  if (hasText(entry.id) && !/^[a-z0-9-]+$/.test(entry.id as string)) {
+    problems.push(`${name}: variant ids use only lowercase letters, numbers and dashes, not '${entry.id}'.`)
+  }
+  if (entry.id === 'result') problems.push(`${name}: a variant can't use the id 'result'.`)
+  if (entry.commonMistakes !== undefined && !Array.isArray(entry.commonMistakes)) {
+    problems.push(`${name}: variant ${i + 1} 'commonMistakes' must be a list.`)
+  }
+  return problems
+}
+
+function checkVariants(job: Obj, name: string): string[] {
+  const variants = asList(job.variants)
+  const problems: string[] = []
+  if (job.variants !== undefined && variants.length === 0) {
+    problems.push(`${name}: 'variants' must be a list with at least one entry.`)
+  }
+  const ids = new Set<unknown>()
+  variants.forEach((variant, i) => {
+    problems.push(...checkVariant(variant, i, name))
+    if (!isObject(variant)) return
+    if (ids.has(variant.id)) problems.push(`${name}: two variants share the id '${variant.id}'.`)
+    ids.add(variant.id)
+  })
+  return [...problems, ...checkItems(job, 'steps', ids, name), ...checkItems(job, 'tools', ids, name)]
 }
 
 // Returns a list of plain-English problems. An empty list means the job is fine.

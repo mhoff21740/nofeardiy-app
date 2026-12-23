@@ -12,6 +12,10 @@ export function parseRoute(hash: string): Route {
   const screen = rest.at(-1) === 'result' ? 'result' : 'checkin'
   if (screen === 'result') rest.pop()
   if (rest.length > 1) return { screen: 'list' }
-  const jobId = decodeURIComponent(parts[1])
-  return rest.length ? { screen, jobId, variantId: decodeURIComponent(rest[0]) } : { screen, jobId }
+  try {
+    const jobId = decodeURIComponent(parts[1])
+    return rest.length ? { screen, jobId, variantId: decodeURIComponent(rest[0]) } : { screen, jobId }
+  } catch {
+    return { screen: 'list' } // a mangled address, like a lone "%"
+  }
 }

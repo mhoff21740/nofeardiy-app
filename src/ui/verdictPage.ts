@@ -52,8 +52,9 @@ function verdictHeading(decision: Decision): HTMLElement[] {
   return [heading, element('p', line, 'verdict-line')]
 }
 
-function consideredSection(job: Job): HTMLElement {
-  return section('What we considered', bulletList(job.notApplicable.map((entry) => `${entry.hazard}: ${entry.reason}`)))
+function consideredSection(job: Job): HTMLElement[] {
+  if (job.notApplicable.length === 0) return []
+  return [section('What we considered', bulletList(job.notApplicable.map((entry) => `${entry.hazard}: ${entry.reason}`)))]
 }
 
 function stepList(steps: Step[]): HTMLElement {
@@ -93,7 +94,7 @@ function howToSections(job: Job): HTMLElement[] {
 function bodySections(job: Job, decision: Decision): HTMLElement[] {
   if (decision.verdict === 'stop') return stopSections(decision)
   const canDoIt = decision.verdict === 'try-it' || decision.verdict === 'practice-first'
-  return [bulletList(decision.reasons), ...(canDoIt ? howToSections(job) : []), consideredSection(job)]
+  return [bulletList(decision.reasons), ...(canDoIt ? howToSections(job) : []), ...consideredSection(job)]
 }
 
 // Draws the final screen. Stop shows why it's unsafe; Call a pro shows why a pro;

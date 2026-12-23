@@ -171,3 +171,9 @@ describe('tool pictures', () => {
     expect(items[0].textContent).toContain('Tape measure')
   })
 })
+
+test('leaves out "What we considered" when there is nothing to list', () => {
+  const root = document.createElement('div')
+  renderVerdict(root, { ...job, notApplicable: [] }, practiceDecision)
+  expect(root.textContent).not.toContain('What we considered')
+})

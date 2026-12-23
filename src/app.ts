@@ -16,7 +16,7 @@ const sharedAnswers: AnswerStore = new Map()
 export function renderApp(root: HTMLElement, hash: string, jobs: Job[], store: AnswerStore = sharedAnswers): void {
   const route = parseRoute(hash)
   const found = route.screen === 'list' ? undefined : jobs.find((j) => j.id === route.jobId)
-  if (!found || route.screen === 'list') {
+  if (!found || route.screen === 'list' || (route.variantId && !found.variants)) {
     renderJobList(root, jobs)
     return
   }

@@ -214,3 +214,31 @@ describe('variants', () => {
     expect(withVariants((j) => j.questions.push(...extra(5)))).toMatch(/needs 3 to 7 questions, but this has 8/)
   })
 })
+
+describe('variant typos', () => {
+  const withVariants = (change: (job: Record<string, any>) => void) =>
+    problemsFor((job) => {
+      job.variants = [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }]
+      job.steps = [{ text: 'Shared.' }]
+      change(job)
+    })
+
+  test.each([
+    ['only written as text', (j: any) => (j.steps[0].only = 'a'), /'only' must be a list/],
+    ['an empty only', (j: any) => (j.tools[0].only = []), /'only' must be a list/],
+    ['a null only', (j: any) => (j.steps[0].only = null), /'only' must be a list/],
+    ['a misspelled key on a step', (j: any) => (j.steps[0].onyl = ['a']), /unknown field 'onyl'/],
+    ['a variant that is not an object', (j: any) => j.variants.push('c'), /variant 3 needs 'id'/],
+    ['an id with a slash', (j: any) => (j.variants[0].id = 'a/x'), /lowercase letters, numbers and dashes/],
+    ['mistakes written as text', (j: any) => (j.variants[0].commonMistakes = 'Oops'), /commonMistakes' must be a list/],
+  ])('reports %s', (_name, change, message) => {
+    expect(withVariants(change)).toMatch(message)
+  })
+
+  test('reports only on a job that has no variants', () => {
+    const text = problemsFor((job) => {
+      job.tools[0].only = ['a']
+    })
+    expect(text).toMatch(/unknown variant 'a'/)
+  })
+})
