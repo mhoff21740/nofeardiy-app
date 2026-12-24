@@ -253,3 +253,11 @@ describe('next job', () => {
     expect(problemsFor((job) => (job.next = next))).toBe("sample: 'next' needs a 'job' and a 'label'.")
   })
 })
+
+test('a comparison for an unknown variant is named', () => {
+  const job = validJob()
+  job.variants = [{ id: 'a', label: 'A' }]
+  job.steps = [{ text: 'Shared.' }]
+  job.comparisons = [{ caption: 'c', good: 'g', goodAlt: 'g', bad: 'b', badAlt: 'b', only: ['z'] }]
+  expect(validateJob(job).join(' ')).toContain("comparisons is for an unknown variant 'z'")
+})

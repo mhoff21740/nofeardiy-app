@@ -13,9 +13,6 @@ const pictures = Object.keys(import.meta.glob('../../public/{steps,signs,compare
   path.replace('../../public/', ''),
 )
 
-// Words come first for a new guide. Remove a job from here once its pictures are in.
-const NOT_PICTURED = ['insulate-wall']
-
 // Answers where every safety question is "no" and every readiness question is "no".
 function calmAnswers(job: Job): Record<string, Answer> {
   return Object.fromEntries(job.questions.map((q) => [q.id, 'no' as Answer]))
@@ -54,15 +51,13 @@ describe('job files', () => {
   })
 
   describe.each(jobFiles)('%s', (_file, job) => {
-    const isNeeded = (item: { image?: string }) => item.image !== undefined || !NOT_PICTURED.includes(job.id)
-
     test('has steps, and every step has a picture that exists under public/', () => {
       expect(job.steps?.length).toBeGreaterThan(0)
-      for (const step of (job.steps ?? []).filter(isNeeded)) expect(pictures).toContain(step.image)
+      for (const step of job.steps ?? []) expect(pictures).toContain(step.image)
     })
 
     test('every tool has a picture that exists under public/', () => {
-      for (const tool of job.tools.filter(isNeeded)) expect(pictures, tool.name).toContain(tool.image)
+      for (const tool of job.tools) expect(pictures, tool.name).toContain(tool.image)
     })
 
     test('its next job exists and has the same versions', () => {

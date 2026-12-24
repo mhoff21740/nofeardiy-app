@@ -133,3 +133,9 @@ Overwrite these files. "Rules for every batch" still apply.
 4. `public/compare/insulate-wall-cable-bad.webp`: The same studs, sheet and cable at the same size and position. One single batt is squashed thin and flat behind the cable, pushing it forward in a bend. Everything in front of the cable is empty.
 5. `public/compare/insulate-wall-gap-good.webp`: One empty wood-stud space filling the picture, seen from the front, with a batt that fills it completely, tan paper toward us, touching both studs, the top and the bottom. No hands.
 6. `public/compare/insulate-wall-gap-bad.webp`: The same view and size. The batt is clearly too small, leaving a wide gap across the top and down the right side, each about as wide as a stud, with the dark inside of the wall showing in those gaps. No hands.
+
+## Redo 3: one extra picture
+
+"Rules for every batch" still apply.
+
+1. `public/steps/insulate-wall/furring-check.webp` (1200x900): A gloved hand holds up a battery work light in front of the furring wall, with pale-blue foam board filling every gap between the wood strips. The light falls on the top corner of one gap, where a small piece of foam is missing and bare gray block shows.

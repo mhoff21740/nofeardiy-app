@@ -25,7 +25,7 @@ Copy an existing job file, rename it (for example `toilet-flapper.json`), and ch
 | `steps` | Numbered how-to. Each has `text`, `image`, `alt`, and an optional `caption` |
 | `tools` | Each has `name`, `cost`, `image`, and an optional `note` |
 | `practiceStep`, `commonMistakes`, `goodEnough` | The practice advice, the mistakes to avoid, and how to tell the result is fine |
-| `comparisons` | Optional. A good picture next to a bad one: `caption`, `good`, `goodAlt`, `bad`, `badAlt` |
+| `comparisons` | Optional. A good picture next to a bad one: `caption`, `good`, `goodAlt`, `bad`, `badAlt`, and `only` to limit it to some variants |
 | `variants` | Optional. Versions of the job, picked before the check-in: `id`, `label`, and optional extra `commonMistakes` |
 | `only` | Optional, on a step or tool. The variant ids it's for, like `["wood"]`. Leave it out to show it for every version |
 | `next` | Optional. The job that follows this one: `job` (its `id`) and `label` (the link text). Both jobs need the same variant ids |

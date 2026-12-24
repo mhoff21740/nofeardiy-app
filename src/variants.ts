@@ -10,6 +10,7 @@ export function forVariant(job: Job, variantId: string): Job | undefined {
     title: `${job.title}: ${variant.label}`,
     steps: job.steps?.filter(applies),
     tools: job.tools.filter(applies),
+    comparisons: job.comparisons?.filter(applies),
     commonMistakes: [...job.commonMistakes, ...(variant.commonMistakes ?? [])],
     variants: undefined,
     next: job.next && { ...job.next, job: `${job.next.job}/${variantId}` },

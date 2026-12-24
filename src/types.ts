@@ -70,6 +70,7 @@ export interface Comparison {
   goodAlt: string
   bad: string
   badAlt: string
+  only?: string[] // variant ids; leave out to show for all
 }
 
 // One version of a job, such as what the drywall is fastened to.

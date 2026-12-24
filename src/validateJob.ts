@@ -11,6 +11,7 @@ const VARIANT_KEYS = ['id', 'label', 'commonMistakes']
 const ITEM_KEYS = {
   steps: ['text', 'image', 'alt', 'caption', 'only'],
   tools: ['name', 'cost', 'note', 'image', 'only'],
+  comparisons: ['caption', 'good', 'goodAlt', 'bad', 'badAlt', 'only'],
 }
 
 function isObject(value: unknown): value is Obj {
@@ -128,7 +129,7 @@ function checkNext(job: Obj, name: string): string[] {
 }
 
 // Catches typos that would otherwise silently show a step or tool to the wrong readers.
-function checkItems(job: Obj, field: 'steps' | 'tools', ids: Set<unknown>, name: string): string[] {
+function checkItems(job: Obj, field: keyof typeof ITEM_KEYS, ids: Set<unknown>, name: string): string[] {
   const problems: string[] = []
   const items = asList(job[field]).filter(isObject)
   for (const item of items) {
@@ -143,6 +144,8 @@ function checkItems(job: Obj, field: 'steps' | 'tools', ids: Set<unknown>, name:
       if (!ids.has(id)) problems.push(`${name}: one of the ${field} is for an unknown variant '${id}'.`)
     }
   }
+  // A variant needs steps and tools, but may have no comparisons.
+  if (field === 'comparisons') return problems
   for (const id of ids) {
     if (!items.some((item) => item.only === undefined || asList(item.only).includes(id))) {
       problems.push(`${name}: variant '${id}' has no ${field}.`)
@@ -183,7 +186,8 @@ function checkVariants(job: Obj, name: string): string[] {
     if (ids.has(variant.id)) problems.push(`${name}: two variants share the id '${variant.id}'.`)
     ids.add(variant.id)
   })
-  return [...problems, ...checkItems(job, 'steps', ids, name), ...checkItems(job, 'tools', ids, name)]
+  const fields = ['steps', 'tools', 'comparisons'] as const
+  return [...problems, ...fields.flatMap((field) => checkItems(job, field, ids, name))]
 }
 
 // Returns a list of plain-English problems. An empty list means the job is fine.

@@ -34,3 +34,9 @@ test('the next job opens the same choice, and a job without one stays without', 
   expect(withNext.next.job).toBe('later')
   expect(forVariant(job, 'a')!.next).toBeUndefined()
 })
+
+test('comparisons are kept only for the walls they are about', () => {
+  const pair = { ...job, comparisons: [{ caption: 'all' }, { caption: 'b', only: ['b'] }] } as unknown as Job
+  expect(forVariant(pair, 'a')!.comparisons!.map((c) => c.caption)).toEqual(['all'])
+  expect(forVariant(pair, 'b')!.comparisons!.map((c) => c.caption)).toEqual(['all', 'b'])
+})
