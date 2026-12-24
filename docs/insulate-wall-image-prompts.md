@@ -115,3 +115,10 @@ Save into `public/tools/`. Match `public/tools/jab-saw.webp`: one object, or the
 7. `stapler.webp`: a yellow staple gun, drawn the same as the one in `public/tools/shims-stapler-plane.webp`
 8. `facing-tape.webp`: one wide roll of silver-gray tape
 9. `painters-tape.webp`: one roll of blue tape
+
+## Redo 1: two pictures from batch 1
+
+Overwrite these files in `public/steps/insulate-wall/`. "Rules for every batch" still apply.
+
+1. `cut-size.webp`: Seen straight from the front. On the left, one empty space between two wood studs. On the right, standing clearly apart from the studs with a plain gap between them, one batt: its tan paper face toward us, with thick, bumpy pale-yellow fluff showing down one side so it cannot be mistaken for a wall. The batt is slightly wider and taller than the space. A dashed outline on the batt shows the size of the space, and the extra strip outside the dashed line, along the top and one side, is solid tape-measure yellow.
+2. `split-batt.webp`: Seen from directly above, cut through the wall, filling the whole picture: two wood studs with a wood sheet across the back. A white cable, thick and round with a bold ink outline and a visible copper-colored dot inside each cut end, runs from one stud into the other, halfway between back and front. It passes into a hole in each stud. One thick fluffy yellow layer fills the space behind the cable and another fills the space in front of it. The layers touch the cable and each other, with no white gap between them. A thick tan paper line covers the front face of the front layer, at the bottom of the picture.
