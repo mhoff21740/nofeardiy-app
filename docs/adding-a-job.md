@@ -28,7 +28,7 @@ Copy an existing job file, rename it (for example `toilet-flapper.json`), and ch
 | `comparisons` | Optional. A good picture next to a bad one: `caption`, `good`, `goodAlt`, `bad`, `badAlt`, and `only` to limit it to some variants |
 | `variants` | Optional. Versions of the job, picked before the check-in: `id`, `label`, and optional extra `commonMistakes` |
 | `only` | Optional, on a step or tool. The variant ids it's for, like `["wood"]`. Leave it out to show it for every version |
-| `next` | Optional. The job that follows this one: `job` (its `id`) and `label` (the link text). Both jobs need the same variant ids |
+| `next` | Optional. The job that follows this one: `job` (its `id`) and `label` (the link text). If the next job has variants, they need the same ids as this job's; if it has none, the link goes straight to it |
 
 ### Questions
 

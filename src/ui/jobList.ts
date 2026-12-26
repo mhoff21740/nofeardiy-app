@@ -8,6 +8,7 @@ const JOB_ICONS: Record<string, IconName> = {
   'hang-drywall': 'wall',
   'insulate-wall': 'wall',
   'light-switch-replace': 'switch',
+  'tape-drywall': 'wall',
 }
 
 // Draws the first screen: one big link per job.

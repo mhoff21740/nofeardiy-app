@@ -41,5 +41,7 @@ export function renderApp(root: HTMLElement, hash: string, jobs: Job[], store: A
     renderApp(root, `#/job/${key}`, jobs, store)
     return
   }
-  renderVerdict(root, job, decide(job, answers))
+  // forVariant adds this version to the next link; a next job without versions takes its plain address.
+  const isPlainNext = found.next && !jobs.find((j) => j.id === found.next!.job)?.variants
+  renderVerdict(root, isPlainNext ? { ...job, next: found.next } : job, decide(job, answers))
 }

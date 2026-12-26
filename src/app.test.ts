@@ -87,6 +87,13 @@ test('answers for one variant do not open another’s result', () => {
   expect(window.location.hash).toBe('#/job/fixture/b')
 })
 
+test('a next job with no variants is linked by its plain address', () => {
+  const from = { ...withVariants, next: { job: 'drywall-cut-fit', label: 'Next' } }
+  const root = document.createElement('div')
+  renderApp(root, '#/job/fixture/a/result', [...jobs, from], new Map([['fixture/a', calm]]))
+  expect(root.querySelector('a[href="#/job/drywall-cut-fit"]')).not.toBeNull()
+})
+
 test('a job without variants shows the list for an address that names one', () => {
   const root = document.createElement('div')
   renderApp(root, '#/job/drywall-cut-fit/foo', jobs)

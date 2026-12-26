@@ -1,0 +1,133 @@
+{
+  "id": "tape-drywall",
+  "title": "Tape and mud drywall",
+  "summary": "Turn hung drywall into a smooth wall that is ready for primer, using paper tape and ready-mixed joint compound. Walls only, and it takes several days.",
+  "sources": [
+    "USG, Sheetrock Brand Installation and Finishing Guide (taping order, coats, knife widths, corners, screws, sanding): https://www.usg.com/content/dam/USG_Marketing_Communications/united_states/product_promotional_materials/finished_assets/sheetrock-gypsum-panels-installation-guide-en-J371.pdf",
+    "USG, Sheetrock All Purpose Joint Compound data sheet (storage, thinning, drying, dust safety): https://www.usg.com/content/dam/USG/pdpmovedocuments/sheetrock-all-purpose-joint-compound-submittal-J1969.pdf",
+    "USG, Sheetrock Midweight Joint Compound questions and answers (largest gap): https://www.usg.com/content/usgcom/en/products/walls/drywall/joint-compound/midweight-joint-compounds/sheetrock-midweight-joint-compound.html",
+    "Ask the Builder, Drywall Paper Repair Tips (sealing bare paper before compound; not a maker's instruction): https://www.askthebuilder.com/drywall-paper-repair-tips",
+    "U.S. EPA, Lead: Renovation, Repair and Painting for do-it-yourselfers: https://www.epa.gov/lead/renovation-repair-and-painting-program-do-it-yourselfers",
+    "U.S. EPA, Protect Your Family from Asbestos: https://www.epa.gov/asbestos/protect-your-family",
+    "U.S. EPA, A Brief Guide to Mold, Moisture and Your Home: https://www.epa.gov/sites/default/files/2016-10/documents/moldguide12.pdf"
+  ],
+  "questions": [
+    {
+      "id": "damp",
+      "kind": "safety",
+      "hazard": "moisture-mold",
+      "text": "Do you see water stains, soft spots or mold on the drywall or around it?",
+      "why": "Compound and paint hide a damp wall while the damage keeps growing behind it.",
+      "stopGuidance": "Find and fix where the water is coming from first, and replace any board that got soft or moldy. The EPA advises drying wet material within 24 to 48 hours to prevent mold. If mold covers more than about a 3 by 3 foot patch, or the water was sewage or otherwise contaminated, call a professional.",
+      "image": "signs/moisture.webp",
+      "alt": "A wall with a brown water stain, dark mold spots and bubbled, crumbling paint."
+    },
+    {
+      "id": "sagging",
+      "kind": "safety",
+      "hazard": "structural",
+      "text": "Are any sheets sagging, bowing or crumbling, or is the wall behind them moving or cracking?",
+      "why": "Tape and compound can't hold a wall together. A sheet or framing that moves will crack every joint, and may be a sign of a bigger problem.",
+      "stopGuidance": "Don't tape over it. Find out why it is moving or crumbling first. If the framing is cracked, rotted or loose, have a carpenter or contractor repair it."
+    },
+    {
+      "id": "boxes",
+      "kind": "safety",
+      "hazard": "electrical",
+      "text": "Is any outlet, switch or wire at this wall damaged or scorched, or is there one whose power you can't turn off?",
+      "why": "You'll be working with wet compound and a metal knife right beside the electrical boxes.",
+      "stopGuidance": "Don't work around it. Keep away and have an electrician look first."
+    },
+    {
+      "id": "old-surface",
+      "kind": "safety",
+      "hazard": "asbestos-lead",
+      "text": "Will you sand, scrape or cut into old paint, plaster, texture or joint compound in a home built before 1980?",
+      "why": "Older joint compound and texture can contain asbestos (consumer patching compounds with asbestos were banned in 1977), and paint from before 1978 can contain lead. Sanding them makes dust you can breathe in.",
+      "stopGuidance": "Don't cut, sand or scrape it. Have a sample tested by an accredited lab, or hire a certified professional. The EPA advises homeowners not to remove lead-based paint themselves. Taping new drywall without touching anything old is a different situation."
+    },
+    {
+      "id": "taped-before",
+      "kind": "readiness",
+      "text": "Have you taped a drywall joint before?",
+      "why": "Spreading thin, smooth coats is the real skill in this job, and it's easy to rehearse first."
+    }
+  ],
+  "notApplicable": [
+    {
+      "hazard": "plumbing",
+      "reason": "Taping only spreads compound on the face of the board. A leak would show up in the water and mold question above."
+    },
+    {
+      "hazard": "gas",
+      "reason": "Taping only spreads compound on the face of the board and doesn't reach gas lines."
+    }
+  ],
+  "rules": [
+    {
+      "questionId": "taped-before",
+      "answer": "no",
+      "verdict": "practice-first",
+      "reason": "Your first joint is the one most likely to bubble or end up lumpy. Practice on a scrap joint first."
+    }
+  ],
+  "defaultVerdict": "try-it",
+  "defaultReason": "Nothing dangerous is in the way and you've taped before. Mistakes here can usually be sanded or coated over.",
+  "steps": [
+    { "text": "Know the words. Joint compound (often called mud) is the paste. Tape is a strip of strong paper that stops cracks. A coat is one layer of mud. To feather means to spread the edge so thin that you can't feel where it ends. A tapered joint is where two long edges meet: they are pressed thinner, leaving a shallow dip. A butt joint is where ends or cut edges meet, with no dip." },
+    { "text": "Plan for at least four days. There are three coats, each must dry completely, and then you sand. This app does not save your check-in, so if the page reloads you will be asked the questions again." },
+    { "text": "Check the wall is ready. Every sheet is screwed tight, and any inspection your building department asked for has passed. This guide is for walls, including the corner where a wall meets the ceiling. It is not for shower or tub walls, or a wall shared with a garage or another home." },
+    { "text": "Get the room right. Keep it at 55°F or warmer while you work and while every coat dries, with some air moving. Mud dries slowly in a cold or humid room." },
+    { "text": "Turn off the breakers for the circuits at any open electrical box, and check each box with your voltage tester. Light the room with a battery work light. Stick painter's tape over each box opening to keep mud out. Stand on a sturdy step stool, never a chair or bucket." },
+    { "text": "Check every screw by running your knife blade over it. If it clicks, drive it a little deeper without tearing the paper. If a screw is loose or has torn through the paper, drive another one about 2 inches away." },
+    { "text": "Fix torn paper. Cut away any loose flaps. Brush the bare brown patch with a sealer labeled for torn drywall paper, or a shellac or oil-based primer, with a window open. Let it dry. Without it the wet mud, or an ordinary water-based primer, can make the paper bubble." },
+    { "text": "Fill gaps wider than 1/8 inch with setting-type compound, the powder you mix with water. It hardens by a chemical reaction and doesn't shrink much. Mix only what you can use before it hardens (the bag says how long), press it into the gap, scrape it flat and let it harden before you tape. This is the only job here for the powder." },
+    { "text": "Coat 1, the tape coat. Stir the ready-mixed compound smooth. For taping, you can add a little water, a spoonful at a time, until it spreads easily. Don't make it runny. Put some in a mud pan and keep the bucket closed." },
+    { "text": "Do the butt joints first. Spread mud along the joint with the 6-inch knife. Lay the tape centered on the joint and press it lightly into the mud." },
+    { "text": "Hold the knife at about 45 degrees and pull it along the tape, firmly enough to squeeze out the extra mud and any air. Leave a thin layer under the whole width of the tape. A dry spot under the tape turns into a blister. Then spread a very thin coat over the top." },
+    { "text": "Tape the tapered joints the same way. Where they cross a butt joint, their tape goes over the top of the other." },
+    { "text": "Inside corners: spread a thin layer on both sides of the corner. Fold the tape along its center crease, press it into the corner, and draw the knife along one side and then the other, gently enough that you don't cut the tape." },
+    { "text": "Outside corners: cut paper-faced corner bead 1/2 inch shorter than the wall height. Spread mud about 2 inches wide on both sides of the corner. Press the bead on, tight up to the ceiling, and pull the knife along each side at about 45 degrees to squeeze out extra mud and air. No nails or screws." },
+    { "text": "Screws: with the 6-inch knife, fill each dimple and scrape it off flat." },
+    { "text": "Stop until everything is completely dry, usually overnight. Dry mud is one even pale color. Darker patches are still wet." },
+    { "text": "Before each new coat, pull the knife flat over the dry mud to knock off ridges and crumbs." },
+    { "text": "Coat 2. With the 8-inch knife, cover each tapered joint with a smooth layer, about 8 inches wide in total. Fill the dip and feather both edges." },
+    { "text": "Butt joints get wider, because there is no dip to hide the tape. Spread about 7 inches on each side of the center, around 14 inches in total, so the small hump fades out." },
+    { "text": "Inside corners: coat only one side on each corner now, feathered a little past the tape. The other side waits for coat 3, so your knife doesn't gouge wet mud." },
+    { "text": "Outside corners: use the bead's raised edge to guide one side of the knife, and feather out about 6 inches from the corner on each side. Fill the screws again." },
+    { "text": "Stop until everything is completely dry, then knock off the ridges." },
+    { "text": "Coat 3. Keep it thin. With the 10-inch knife, go at least 2 inches past each edge of coat 2. Press harder on the outer edge so it feathers to nothing." },
+    { "text": "Lay the knife across each butt joint. If it rocks on a hump, spread the mud wider on both sides. Don't pile more on the middle." },
+    { "text": "Coat the other side of each inside corner. Feather the outside corners to about 8 inches from the corner. Give the screws their last thin coat." },
+    { "text": "Stop until everything is completely dry." },
+    { "text": "Sand. Wear a NIOSH-approved dust mask (N95 or better) and safety glasses, close the door to the rest of the house and open a window. Use a fine sanding sponge or fine sandpaper on a block, with light pressure. Sand only the mud. If you fuzz the paper, stop sanding there and cover it with a little mud. Keep off old paint, texture and ceilings." },
+    { "text": "To make less dust, you can use a damp sponge instead. Wet it, wring it out well, use only a few strokes on each spot and rinse it often. Too much water washes away the mud and can damage the paper." },
+    { "text": "Check with a light held close to the wall, shining along it. Shadows show humps and hollows. Run your fingertips across every joint: you should not feel an edge. Mark spots to fix with a pencil, add a thin coat, let it dry and sand again." },
+    { "text": "Wipe off the dust with a barely damp sponge and let the wall dry. It is ready for primer when no tape, screw or ridge shows. Priming and painting are a separate job. Remove the tape from the boxes and fit the cover plates before you turn the breakers back on." }
+  ],
+  "tools": [
+    { "name": "Ready-mixed all-purpose joint compound", "cost": "$15-$25 a bucket", "image": "tools/joint-compound.webp" },
+    { "name": "Paper joint tape", "cost": "$4-$8" },
+    { "name": "Setting-type compound (powder)", "cost": "$10-$18 a bag", "note": "Only for gaps wider than 1/8 inch." },
+    { "name": "Paper-faced corner bead", "cost": "$4-$10 each", "note": "Only for outside corners." },
+    { "name": "6-inch taping knife", "cost": "$5-$10", "image": "tools/wide-knife.webp" },
+    { "name": "8-inch and 10-inch taping knives", "cost": "$20-$35" },
+    { "name": "Mud pan", "cost": "$5-$12" },
+    { "name": "Fine sanding sponge and fine sandpaper", "cost": "$6-$15", "image": "tools/sanding-sponge.webp" },
+    { "name": "Sealer for torn drywall paper", "cost": "$10-$20", "note": "Only for torn paper." },
+    { "name": "N95 dust mask and safety glasses", "cost": "$10-$25", "image": "tools/dust-mask.webp" },
+    { "name": "Painter's tape", "cost": "$4-$8", "image": "tools/painters-tape.webp" },
+    { "name": "Non-contact voltage tester", "cost": "$15-$30", "image": "tools/voltage-tester.webp" },
+    { "name": "Battery work light", "cost": "$15-$30", "image": "tools/work-light.webp" },
+    { "name": "Sturdy step stool", "cost": "$20-$40", "image": "tools/step-stool.webp" }
+  ],
+  "practiceStep": "Screw two scraps of drywall side by side to a board and tape the joint between them. After it dries, peel up a short piece of the tape. You should find mud stuck all across its back. Bare spots mean you squeezed too hard or started with too little mud.",
+  "commonMistakes": [
+    "Squeezing all the mud out from under the tape, so it bubbles or peels.",
+    "Adding the next coat before the last one is dry, which causes cracks.",
+    "Putting on thick coats. Thin coats dry faster, crack less and sand more easily.",
+    "Keeping butt joints as narrow as the others, which leaves a visible hump.",
+    "Sanding into the paper or through to the tape."
+  ],
+  "goodEnough": "Under a normal room light you can't see the tape or screws, your fingertips feel no edge, there are no bubbles or cracks, and the corners look straight. A joint can't be perfectly flat, only too gently sloped to notice."
+}

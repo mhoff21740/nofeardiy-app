@@ -14,6 +14,7 @@
     "U.S. EPA, Protect Your Family from Asbestos-Contaminated Vermiculite Insulation: https://www.epa.gov/asbestos/protect-your-family-asbestos-contaminated-vermiculite-insulation",
     "U.S. EPA, A Brief Guide to Mold, Moisture and Your Home (when mold needs a professional): https://www.epa.gov/sites/default/files/2016-10/documents/moldguide12.pdf"
   ],
+  "next": { "job": "tape-drywall", "label": "Next: Tape and mud drywall" },
   "variants": [
     {
       "id": "wood",
@@ -167,7 +168,7 @@
     { "text": "At an inside corner, push the second sheet against the first and screw its end to the corner upright. At an outside corner, let one sheet's end lap over the other's and screw both to the same corner upright.", "image": "steps/hang-drywall/corners.webp", "alt": "Seen from above, two sheets meeting at an inside corner and at an outside corner.", "caption": "Seen from above. Left: inside corner. Right: outside corner." },
     { "text": "Check your work. Run a wide knife blade across every screw: if it clicks, drive that screw a little deeper. Hold your long board across the joints to find steps.", "image": "steps/hang-drywall/check-screws.webp", "alt": "A wide knife slides over a row of screws and catches on one that sticks out." },
     { "text": "If a box got covered, don't stab around for it. With the power still off and tested, back out the screws, take the sheet down, measure again and cut the hole. Keep the breakers off until cover plates are on.", "image": "steps/hang-drywall/covered-box.webp", "alt": "Two people lower a sheet with no hole in it, showing the electrical box that was behind it." },
-    { "text": "You've hung the wall. It still needs tape, joint compound and sanding before paint, which is a separate job.", "image": "steps/hang-drywall/finished-wall.webp", "alt": "A wall fully covered in two rows of drywall, with a tub of joint compound and a roll of tape beside it." }
+    { "text": "You've hung the wall. Next it needs tape, joint compound and sanding before it can be primed and painted.", "image": "steps/hang-drywall/finished-wall.webp", "alt": "A wall fully covered in two rows of drywall, with a tub of joint compound and a roll of tape beside it." }
   ],
   "tools": [
     { "name": "1/2-inch drywall sheets", "cost": "$12-$20 each", "note": "Buy one spare.", "image": "tools/drywall-sheet.webp" },
